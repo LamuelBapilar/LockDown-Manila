@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Player_Enemy_Experiment"
+config/name="Survive_The_Night"
 run/main_scene="uid://tpc76ofe6e5c"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
