@@ -1,0 +1,147 @@
+extends Node2D
+
+# Crossair Resources
+@onready var crossair = $Crossair
+@onready var crossairup = $Crossair/Up
+@onready var crossairdown = $Crossair/Down
+@onready var crossaileft = $Crossair/Left
+@onready var crossairright = $Crossair/Right
+
+var effective_range = 0.0
+var ineffective_range = effective_range * 2
+var current_accuracy = 0.0
+var current_recoil = 0.0
+var current_range_distance = 0.0
+
+var MP5: PackedScene = preload("res://Assets/Weapons/MP5/mp_5.tscn")
+var G17: PackedScene = preload("res://Assets/Weapons/G17/g_17.tscn")
+var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
+var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
+
+# Resource preload types
+var primary: PackedScene = MP5
+var secondary: PackedScene = R870
+
+# Instances
+var primary_instance: Node2D
+var secondary_instance: Node2D
+var equipped_instance: Node2D
+var queued_instance: Node2D
+
+@onready var switch_gun: Timer = $Switch_gun
+@onready var switchSFX: AudioStreamPlayer2D = $Switch_gunSFX
+@onready var weapon: Node = $"."
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	primary_instance = primary.instantiate() as Node2D
+	secondary_instance = secondary.instantiate() as Node2D
+
+	weapon.add_child(primary_instance)
+	weapon.add_child(secondary_instance)
+
+	# Initial equip
+	equipped_instance = primary_instance
+	primary_instance.visible = true
+	primary_instance.set_process(true)
+	primary_instance.set_physics_process(true)
+
+	# Disable secondary by default
+	secondary_instance.visible = false
+	secondary_instance.set_process(false)
+	secondary_instance.set_physics_process(false)
+
+
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_switch_gun"):
+		switch_gun_equipped()
+	
+	if Input.is_action_just_pressed("ui_primary_gun"):
+		switch_to_primary()
+	
+	if Input.is_action_just_pressed("ui_secondary_gun"):
+		switch_to_secondary()
+	
+	# Crosshair Follow Mouse
+	crossair.global_position = get_global_mouse_position() # crossair follow mouse
+	crossair.global_rotation = 0 # prevent spinning of crossair
+	handle_range()
+	
+
+
+
+func switch_gun_equipped() -> void:
+	if switch_gun.is_stopped():
+		switchSFX.play()
+		switch_gun.start()
+	
+		disable_gun(equipped_instance)
+		queued_instance = secondary_instance if equipped_instance == primary_instance else primary_instance
+
+
+func switch_to_primary() -> void:
+	if switch_gun.is_stopped() and equipped_instance != primary_instance:
+		switchSFX.play()
+		switch_gun.start()
+
+		disable_gun(equipped_instance)
+		queued_instance = primary_instance
+
+
+func switch_to_secondary() -> void:
+	if switch_gun.is_stopped() and equipped_instance != secondary_instance:
+		switchSFX.play()
+		switch_gun.start()
+
+		disable_gun(equipped_instance)
+		queued_instance = secondary_instance
+
+
+func disable_gun(gun: Node2D) -> void:
+	gun.visible = false
+	gun.set_process(false)
+	gun.set_physics_process(false)
+
+
+func enable_gun(gun: Node2D) -> void:
+	gun.visible = true
+	gun.set_process(true)
+	gun.set_physics_process(true)
+
+
+func _on_switch_gun_timeout() -> void:
+	equipped_instance = queued_instance
+	enable_gun(equipped_instance)
+
+	switch_gun.stop()
+	switchSFX.play()
+
+func handle_recoil(recoil, initial_recoil, gun_range):
+	effective_range = gun_range
+	ineffective_range = effective_range * 2
+	current_accuracy = initial_recoil
+	current_recoil = recoil
+	
+	crossairup.offset.y -= recoil 
+	crossairdown.offset.y += recoil 
+	crossaileft.offset.x -= recoil 
+	crossairright.offset.x += recoil 
+
+
+func handle_range():
+		# recommended range finder
+	current_range_distance = global_position.distance_to(get_global_mouse_position())
+	
+	if current_range_distance < effective_range:
+		crossair.texture = preload("res://Assets/Weapons/Crossair_Pointer_Active.png")
+	elif current_range_distance > effective_range and current_range_distance <= ineffective_range:
+		crossair.texture = preload("res://Assets/Weapons/Crossair_Pointer_Inactive.png")
+	else:
+		crossair.texture = null
+	
+	if current_recoil >= current_accuracy:
+		crossairup.offset.y =  -current_range_distance * 0.1 - current_accuracy
+		crossairdown.offset.y =  current_range_distance * 0.1 + current_accuracy
+		crossaileft.offset.x =  -current_range_distance * 0.1 - current_accuracy
+		crossairright.offset.x = current_range_distance * 0.1 + current_accuracy
+	

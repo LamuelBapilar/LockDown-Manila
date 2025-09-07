@@ -1,0 +1,50 @@
+extends Node2D
+
+@onready var bullet_timer = $BulletTimer
+var bullet_velocity = 1500
+var start_position: Vector2
+var distance_traveled := 0.0
+var effective_range = 0
+var damage = 0
+var damage_reduced = false
+var damage_negated = false
+var penetration_chance = 0
+
+
+func  _ready() -> void:
+	randomize()
+
+func _process(delta: float) -> void:
+	position += transform.x * bullet_velocity * delta
+	distance_traveled = start_position.distance_to(global_position)
+	damage_drop()
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	bullet_timer.start()
+
+
+func _on_bullet_timer_timeout() -> void:
+	queue_free()
+
+
+func damage_drop() -> void:
+	if distance_traveled > effective_range and !damage_reduced:
+		damage = damage * 0.75 
+		damage_reduced = true
+	elif distance_traveled > (effective_range + effective_range) and damage_reduced and !damage_negated:
+		damage = damage * 0.5 
+		damage_negated = true
+
+
+func _on_hitbox_area_entered(hurtbox: Area2D) -> void:
+	
+	if hurtbox.name == "HurtBox":
+		var enemy = hurtbox.get_parent()
+		if enemy.has_method("take_damage"):
+			enemy.take_damage(damage) 
+		
+		var penetration_generator = randi_range(0, 100)
+		
+		if penetration_generator >= penetration_chance:
+			queue_free()

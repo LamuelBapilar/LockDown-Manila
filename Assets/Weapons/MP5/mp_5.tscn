@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3 uid="uid://b53fshipygdyn"]
+
+[ext_resource type="Texture2D" uid="uid://dgrjuhlw4vup8" path="res://Assets/Weapons/MP5/MP5.png" id="1_j83i3"]
+[ext_resource type="Script" uid="uid://dsy6k7wtp1vsi" path="res://Assets/Weapons/MP5/mp_5.gd" id="2_a5ks3"]
+[ext_resource type="Texture2D" uid="uid://ccsuftyu2b31g" path="res://Assets/Weapons/muzzle (3).png" id="3_ejfdm"]
+[ext_resource type="AudioStream" uid="uid://lmt46wfwdvyb" path="res://Assets/SFX/MP5_SFX.wav" id="4_bdqyd"]
+[ext_resource type="AudioStream" uid="uid://cq808aaxercib" path="res://Assets/SFX/smg_reload.wav" id="5_n4mdu"]
+[ext_resource type="AudioStream" uid="uid://d0rip5dnxg32c" path="res://Assets/SFX/empty_gun.wav" id="6_hdgge"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a21m"]
+atlas = ExtResource("3_ejfdm")
+region = Rect2(0, 799, 1015, 799)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnkxs"]
+atlas = ExtResource("3_ejfdm")
+region = Rect2(0, 0, 1015, 799)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j4qnp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a21m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnkxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a21m")
+}],
+"loop": false,
+"name": &"muzzle",
+"speed": 30.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_icfuh"]
+offsets = PackedFloat32Array(0.0175439, 0.859649)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j83i3"]
+gradient = SubResource("Gradient_icfuh")
+fill = 1
+fill_from = Vector2(0.518519, 0.490741)
+fill_to = Vector2(0.87037, 0.108025)
+
+[node name="MP5" type="Sprite2D"]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_j83i3")
+offset = Vector2(12, 8)
+script = ExtResource("2_a5ks3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(62.5, -2.50001)
+scale = Vector2(0.03, 0.03)
+sprite_frames = SubResource("SpriteFrames_j4qnp")
+animation = &"muzzle"
+
+[node name="RPM" type="Timer" parent="."]
+wait_time = 0.075
+
+[node name="Reload" type="Timer" parent="."]
+wait_time = 1.5
+
+[node name="Barrel" type="Marker2D" parent="."]
+position = Vector2(25, -1.66667)
+
+[node name="PointLight2D" type="PointLight2D" parent="Barrel"]
+position = Vector2(40, -6.63598e-06)
+scale = Vector2(5, 5)
+color = Color(0.632911, 0.624039, 0.240778, 1)
+energy = 2.0
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_j83i3")
+
+[node name="FlashTimer" type="Timer" parent="Barrel/PointLight2D"]
+wait_time = 0.05
+one_shot = true
+
+[node name="Ejector" type="Marker2D" parent="."]
+position = Vector2(10, -3.33333)
+
+[node name="GunshotSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_bdqyd")
+
+[node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_n4mdu")
+
+[node name="NoAmmoSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_hdgge")
+
+[connection signal="timeout" from="RPM" to="." method="_on_rpm_timeout"]
+[connection signal="timeout" from="Reload" to="." method="_on_reload_timeout"]
+[connection signal="timeout" from="Barrel/PointLight2D/FlashTimer" to="." method="_on_flash_timer_timeout"]
