@@ -19,8 +19,8 @@ extends CharacterBody2D
 @export var isMoving = false
 @export var health: float = clampf(100.0, 0.0, 100.0)
 @export var stamina: float = clampf(100.0, 0.0, 100.0)
-@export var stamina_recovery: float = 0.1
-@export var running_stamina_reduction: float = 0.2
+@export var stamina_recovery: float = 0.2
+@export var running_stamina_reduction: float = 0.25
 @export var walkspeed := 100
 @export var runspeed := 200
 var decibels: int = 0

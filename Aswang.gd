@@ -39,7 +39,7 @@ var target = null
 var damage_taken: int = 0
 
 # cooldown timer for path updates
-var path_update_interval = 0.3 * randf_range(1.0, 1.5) # seconds
+var path_update_interval = 0.2 * randf_range(1.0, 1.5) # seconds
 var path_update_timer = 0.0
 
 func _ready():

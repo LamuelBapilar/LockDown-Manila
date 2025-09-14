@@ -38,12 +38,12 @@ animations = [{
 "speed": 30.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_icfuh"]
+[sub_resource type="Gradient" id="Gradient_a8xhh"]
 offsets = PackedFloat32Array(0.0175439, 0.859649)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_kxim2"]
-gradient = SubResource("Gradient_icfuh")
+gradient = SubResource("Gradient_a8xhh")
 fill = 1
 fill_from = Vector2(0.518519, 0.490741)
 fill_to = Vector2(0.87037, 0.108025)

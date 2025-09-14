@@ -262,7 +262,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a43ws"]
-size = Vector2(17, 9)
+size = Vector2(6, 6)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y1tbi"]
 radius = 81.0555
@@ -274,9 +274,9 @@ radius = 26.0192
 size = Vector2(12.75, 26.5)
 
 [node name="Aswang" type="CharacterBody2D"]
-z_index = 5
+z_index = 3
 collision_layer = 4
-collision_mask = 5
+collision_mask = 33
 motion_mode = 1
 script = ExtResource("1_56vxa")
 
@@ -287,12 +287,13 @@ sprite_frames = SubResource("SpriteFrames_jt61w")
 animation = &"dead"
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(1.5, 3.5)
+position = Vector2(1, 5)
 shape = SubResource("RectangleShape2D_a43ws")
 
 [node name="PlayerDetect" type="Area2D" parent="."]
 position = Vector2(1, -40)
-collision_layer = 2
+collision_layer = 4
+collision_mask = 2
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetect"]
@@ -347,14 +348,12 @@ wait_time = 5.0
 wait_time = 60.0
 
 [node name="Pathfinding" type="NavigationAgent2D" parent="."]
-path_desired_distance = 15.0
-target_desired_distance = 1.0
-path_max_distance = 1000.0
-path_postprocessing = 2
-simplify_path = true
+path_desired_distance = 3.0
+target_desired_distance = 3.0
+path_postprocessing = 1
 avoidance_enabled = true
 radius = 16.0
-neighbor_distance = 250.0
+neighbor_distance = 100.0
 max_speed = 200.0
 debug_use_custom = true
 debug_path_custom_color = Color(1, 0.49753, 0.260281, 1)
@@ -365,7 +364,7 @@ max_distance = 300.0
 
 [node name="HitSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_a1y1d")
-volume_db = 3.0
+volume_db = 6.0
 max_distance = 500.0
 
 [node name="debug" type="RichTextLabel" parent="."]

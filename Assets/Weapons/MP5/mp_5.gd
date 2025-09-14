@@ -18,7 +18,7 @@ const Casing = preload("res://Bullet_Casing/Casing.tscn")
 @onready var gunshot = $GunshotSFX
 
 
-var gun_size: float = 0.6
+var gun_size: float = 0.55
 var can_fire: bool = true
 var isloaded: bool = true
 var recoil_shake: float = 2

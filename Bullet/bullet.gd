@@ -1,6 +1,8 @@
 extends Node2D
 
+@onready var bullet_splash = preload("res://Bullet_Splash/Bullet_Splash.tscn")
 @onready var bullet_timer = $BulletTimer
+@onready var hitbox = $Hitbox
 var bullet_velocity = 1500
 var start_position: Vector2
 var distance_traveled := 0.0
@@ -48,3 +50,19 @@ func _on_hitbox_area_entered(hurtbox: Area2D) -> void:
 		
 		if penetration_generator >= penetration_chance:
 			queue_free()
+			
+
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.name == "Wall":
+		queue_free()
+		
+		var bullet_splash = bullet_splash.instantiate()
+		bullet_splash.global_position = global_position
+		bullet_splash.rotation = rotation
+		get_tree().current_scene.add_child(bullet_splash)
+		
+		# protoype richochet mechanic funny feature
+		#bullet_velocity = bullet_velocity * -1# reverse the direction of the bullet
+		#global_rotation_degrees = 180 - global_rotation_degrees # make bullet bounce off 
+		#hitbox.collision_mask = 2 | 4 | 32 #make the player also the target
