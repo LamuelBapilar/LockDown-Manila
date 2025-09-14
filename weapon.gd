@@ -19,7 +19,7 @@ var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
 var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
 # Resource preload types
-var primary: PackedScene = MP5
+var primary: PackedScene = G17
 var secondary: PackedScene = R870
 
 # Instances

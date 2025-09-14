@@ -400,7 +400,7 @@ animation = &"walk"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(-1, 0)
-zoom = Vector2(1.2, 1.2)
+zoom = Vector2(1.1, 1.1)
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 script = ExtResource("6_7ahtn")

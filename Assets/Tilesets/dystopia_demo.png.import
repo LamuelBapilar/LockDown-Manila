@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfhhye3u0pu0s"
-path="res://.godot/imported/32x32_DEMO.png-ee108ebdaf68f9633bc1e6d71b97bd25.ctex"
+uid="uid://bi8kjpae3s4q4"
+path="res://.godot/imported/dystopia_demo.png-0ad85faa15e14bf7f46856b2de462784.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/32x32_DEMO.png"
-dest_files=["res://.godot/imported/32x32_DEMO.png-ee108ebdaf68f9633bc1e6d71b97bd25.ctex"]
+source_file="res://Assets/Tilesets/dystopia_demo.png"
+dest_files=["res://.godot/imported/dystopia_demo.png-0ad85faa15e14bf7f46856b2de462784.ctex"]
 
 [params]
 
