@@ -390,6 +390,14 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_5tuhn")
 value = 100.0
 show_percentage = false
 
+[node name="FPS" type="Label" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 265.0
+offset_top = 10.0
+offset_right = 305.0
+offset_bottom = 33.0
+text = "FPS:"
+
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 light_mask = 2
 visibility_layer = 3
@@ -400,7 +408,7 @@ animation = &"walk"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(-1, 0)
-zoom = Vector2(1.1, 1.1)
+zoom = Vector2(1.2, 1.2)
 position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 script = ExtResource("6_7ahtn")

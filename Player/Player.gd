@@ -14,6 +14,7 @@ extends CharacterBody2D
 @onready var bloodsplatter = preload("res://Blood/blood_splatter.tscn")
 @onready var animation_player_shader = player.material
 @onready var hud = $HUD
+@onready var fps = $HUD/Control/FPS
 
 @export var isAlive = true
 @export var isMoving = false
@@ -34,6 +35,9 @@ func _ready():
 	player.material = animation_player_shader
 
 func _physics_process(_delta):
+	
+	fps.text = "FPS:" + str(Engine.get_frames_per_second())
+	
 	var input_vector = Vector2(
 		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
 		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
