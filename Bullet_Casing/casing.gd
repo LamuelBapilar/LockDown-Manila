@@ -2,7 +2,7 @@ extends RigidBody2D
 
 @export var speed: float = 350.0
 @export var collision_timeout: float = 0.5
-@export var lifetime: float = 20.0
+@export var lifetime: float = 15.0
 @export var deceleration: float = 8.0  
 
 

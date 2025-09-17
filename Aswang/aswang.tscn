@@ -345,7 +345,7 @@ wait_time = 5.0
 [node name="SightTimer" type="Timer" parent="."]
 
 [node name="DespawnTimer" type="Timer" parent="."]
-wait_time = 60.0
+wait_time = 30.0
 
 [node name="Pathfinding" type="NavigationAgent2D" parent="."]
 path_desired_distance = 3.0

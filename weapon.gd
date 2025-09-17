@@ -19,8 +19,8 @@ var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
 var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
 # Resource preload types
-var primary: PackedScene = G17
-var secondary: PackedScene = R870
+var primary: PackedScene = R870
+var secondary: PackedScene = MP5
 
 # Instances
 var primary_instance: Node2D
@@ -133,9 +133,9 @@ func handle_range():
 	current_range_distance = global_position.distance_to(get_global_mouse_position())
 	
 	if current_range_distance < effective_range:
-		crossair.texture = preload("res://Assets/Weapons/Crossair_Pointer_Active.png")
+		crossair.texture = load("res://Assets/Weapons/Crossair_Pointer_Active.png")
 	elif current_range_distance > effective_range and current_range_distance <= ineffective_range:
-		crossair.texture = preload("res://Assets/Weapons/Crossair_Pointer_Inactive.png")
+		crossair.texture = load("res://Assets/Weapons/Crossair_Pointer_Inactive.png")
 	else:
 		crossair.texture = null
 	

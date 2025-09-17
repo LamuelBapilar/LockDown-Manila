@@ -60,7 +60,7 @@ sprite_frames = SubResource("SpriteFrames_8qby0")
 animation = &"muzzle"
 
 [node name="RPM" type="Timer" parent="."]
-wait_time = 0.075
+wait_time = 0.12
 
 [node name="Reload" type="Timer" parent="."]
 wait_time = 0.5
