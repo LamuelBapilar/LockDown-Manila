@@ -22,7 +22,7 @@ extends CharacterBody2D
 @export var stamina: float = clampf(100.0, 0.0, 100.0)
 @export var stamina_recovery: float = 0.2
 @export var running_stamina_reduction: float = 0.25
-@export var walkspeed := 100
+@export var walkspeed := 120
 @export var runspeed := 200
 var decibels: int = 0
 var gunshot_decibels: int = 0
@@ -30,11 +30,11 @@ var gunshot_decibels: int = 0
 func _ready():
 	randomize()
 	player.play("idle")
-	
+	#Engine.max_fps = 60
 	animation_player_shader = player.material.duplicate()
 	player.material = animation_player_shader
 
-func _physics_process(_delta):
+func _process(_delta):
 	
 	fps.text = "FPS:" + str(Engine.get_frames_per_second())
 	
@@ -143,9 +143,7 @@ func take_damage(damage):
 	if health <= 0:
 		isAlive = false
 		walk_sfx.stop()
-		hurtbox.collision_layer = 0
-		self.collision_layer = 0
-		self.collision_mask = 0
+		hurtbox.monitorable = false
 
 
 func flash_white():

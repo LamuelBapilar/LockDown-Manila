@@ -49,6 +49,7 @@ fill_from = Vector2(0.518519, 0.490741)
 fill_to = Vector2(0.87037, 0.108025)
 
 [node name="R870" type="Sprite2D"]
+z_index = 4
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_oc33f")
 offset = Vector2(20, 10)

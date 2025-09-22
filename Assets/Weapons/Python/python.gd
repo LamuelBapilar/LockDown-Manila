@@ -1,7 +1,7 @@
 extends Sprite2D
 
-const Bullet = preload("res://Bullet/bullet.tscn")
-const Casing = preload("res://Bullet_Casing/Casing.tscn")
+@onready var Bullet_Pool = $"../../../BulletPool"
+@onready var Casing_Pool = $"../../../CasingPool"
 
 @onready var user_camera = $"../../Camera2D"
 @onready var user_crossair = $"../../Weapon"
@@ -22,8 +22,8 @@ const Casing = preload("res://Bullet_Casing/Casing.tscn")
 var gun_size: float = 0.3
 var can_fire: bool = true
 var isloaded: bool = true
-var recoil_shake: float = 10
-var recoil_shake_duration: float = 0.2 
+var recoil_shake: float = 30
+var recoil_shake_duration: float = 0.2
 var gun_noise: int = 500 # how loud the gun
 var mag_size: int = 7 # gun capcaity
 var bullets: int = clamp(7, 0, mag_size) # current ammo in the mag
@@ -35,7 +35,7 @@ var accuracy: float = 1.0  # default accuracy penalty
 var current_recoil: float = 0 # current accuracy penalty
 var max_recoil: float = 100.0 # max accuracy penalty
 var recoil_increment: float = 50 # additional accuracy penalty per shot
-var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
+var recoil_decrement: float = 0.02 # accuracy recovery rate per frame(delta)
 
 
 func _ready() -> void:
@@ -79,21 +79,14 @@ func gunfire() -> void:
 	
 	if Input.is_action_just_pressed("ui_fire") and can_fire and isloaded:
 		# call for a Bullet node
-		var bullet_instance = Bullet.instantiate()
-		get_tree().root.add_child(bullet_instance)
-		bullet_instance.global_position = barrel.global_position
-		
+		var bullet_instance = Bullet_Pool.get_bullet()
 		
 		# Increase recoil per shot (pero cap sa max) and put send bullet penetration
-		bullet_instance.penetration_chance = penetration
-		bullet_instance.damage = damage
-		bullet_instance.start_position = barrel.global_position
-		bullet_instance.effective_range = effective_range
-		
 		var recoil_degrees = randf_range(-current_recoil, current_recoil)
 		var recoil_radians = deg_to_rad(recoil_degrees)
-		bullet_instance.rotation = rotation + recoil_radians
 		current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
+		
+		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range)
 	
 		# Random gunshot pitch
 		var pitch = randf_range(1, 1.2)
@@ -139,9 +132,10 @@ func _on_reload_timeout() -> void:
 	var empty_casing = mag_size - bullets
 	
 	for i in range(empty_casing):
-		var casing_instance = Casing.instantiate()
-		get_tree().root.add_child(casing_instance)
+		var casing_instance = Casing_Pool.get_casing()
+		casing_instance.activate()
 		casing_instance.global_position = ejector.global_position
+		casing_instance.rotation_degrees = ejector.rotation_degrees
 	
 	bullets = mag_size
 	isloaded = true

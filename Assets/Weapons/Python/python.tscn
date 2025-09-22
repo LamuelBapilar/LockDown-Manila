@@ -48,6 +48,7 @@ fill_from = Vector2(0.518519, 0.490741)
 fill_to = Vector2(0.87037, 0.108025)
 
 [node name="Python" type="Sprite2D"]
+z_index = 4
 texture = ExtResource("1_nbu6j")
 offset = Vector2(32, 0)
 script = ExtResource("2_rgroe")

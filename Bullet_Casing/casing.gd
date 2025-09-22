@@ -4,10 +4,22 @@ extends RigidBody2D
 @export var collision_timeout: float = 0.5
 @export var lifetime: float = 15.0
 @export var deceleration: float = 8.0  
+@onready var casing_sprite = $Sprite2D
 
 
 func _ready():
-	# kunin direction ng baril papunta sa mouse
+	visible = false
+	set_physics_process(false)
+
+func _physics_process(_delta):
+	# apply drag slowdown
+	linear_velocity = linear_velocity.move_toward(Vector2.ZERO, deceleration)
+
+func activate():
+	visible = true
+	set_physics_process(true)
+	
+		# kunin direction ng baril papunta sa mouse
 	var mouse_pos = get_global_mouse_position()
 	var gun_dir = (mouse_pos - global_position).normalized()
 	set_collision_mask_value(2, false)
@@ -29,8 +41,10 @@ func _ready():
 	
 	# auto delete
 	await get_tree().create_timer(lifetime).timeout
-	queue_free()
+	deactivate()
 
-func _physics_process(_delta):
-	# apply drag slowdown
-	linear_velocity = linear_velocity.move_toward(Vector2.ZERO, deceleration)
+func deactivate():
+	visible = false
+	set_physics_process(false)
+	linear_velocity = Vector2.ZERO
+	set_collision_mask_value(2, false)

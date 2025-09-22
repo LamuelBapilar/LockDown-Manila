@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dgrjuhlw4vup8" path="res://Assets/Weapons/MP5/MP5.png" id="1_j83i3"]
 [ext_resource type="Script" uid="uid://dsy6k7wtp1vsi" path="res://Assets/Weapons/MP5/mp_5.gd" id="2_a5ks3"]
 [ext_resource type="Texture2D" uid="uid://ccsuftyu2b31g" path="res://Assets/Weapons/muzzle (3).png" id="3_ejfdm"]
-[ext_resource type="AudioStream" uid="uid://lmt46wfwdvyb" path="res://Assets/SFX/MP5_SFX.wav" id="4_bdqyd"]
+[ext_resource type="AudioStream" uid="uid://lmt46wfwdvyb" path="res://Assets/SFX/MP5_SFX.wav" id="4_j83i3"]
 [ext_resource type="AudioStream" uid="uid://cq808aaxercib" path="res://Assets/SFX/smg_reload.wav" id="5_n4mdu"]
 [ext_resource type="AudioStream" uid="uid://d0rip5dnxg32c" path="res://Assets/SFX/empty_gun.wav" id="6_hdgge"]
 
@@ -48,6 +48,7 @@ fill_from = Vector2(0.518519, 0.490741)
 fill_to = Vector2(0.87037, 0.108025)
 
 [node name="MP5" type="Sprite2D"]
+z_index = 4
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("1_j83i3")
 offset = Vector2(12, 8)
@@ -84,7 +85,7 @@ one_shot = true
 position = Vector2(10, -3.33333)
 
 [node name="GunshotSFX" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("4_bdqyd")
+stream = ExtResource("4_j83i3")
 
 [node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_n4mdu")

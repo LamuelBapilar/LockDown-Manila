@@ -3,6 +3,7 @@ extends Node2D
 @onready var bullet_splash = preload("res://Bullet_Splash/Bullet_Splash.tscn")
 @onready var bullet_timer = $BulletTimer
 @onready var hitbox = $Hitbox
+@onready var collision = $Hitbox/CollisionShape2D
 var bullet_velocity = 1500
 var start_position: Vector2
 var distance_traveled := 0.0
@@ -16,18 +17,40 @@ var penetration_chance = 0
 func  _ready() -> void:
 	randomize()
 
-func _process(delta: float) -> void:
+
+func _physics_process(delta: float) -> void:
 	position += transform.x * bullet_velocity * delta
 	distance_traveled = start_position.distance_to(global_position)
 	damage_drop()
 
+func activate(position: Vector2, direction: float, dmg: int, pene: int, range: float):
+	global_position = position
+	rotation = direction
+	start_position = position
+	damage = dmg
+	penetration_chance = pene
+	effective_range = range
+	visible = true 
+	set_physics_process(true)
+	hitbox.monitoring = true
+	hitbox.monitorable = true
+	damage_reduced = false
+	damage_negated = false
+	distance_traveled = 0
+
+func deactivate():
+	visible = false
+	set_physics_process(false)
+	bullet_timer.stop()
+	hitbox.set_deferred("monitoring", false)
+	hitbox.set_deferred("monitorable", false)
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	bullet_timer.start()
 
 
 func _on_bullet_timer_timeout() -> void:
-	queue_free()
+	deactivate()
 
 
 func damage_drop() -> void:
@@ -49,13 +72,13 @@ func _on_hitbox_area_entered(hurtbox: Area2D) -> void:
 		var penetration_generator = randi_range(0, 100)
 		
 		if penetration_generator >= penetration_chance:
-			queue_free()
+			deactivate()
 			
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.name == "Wall":
-		queue_free()
+		deactivate()
 		
 		var bullet_splash = bullet_splash.instantiate()
 		bullet_splash.global_position = global_position

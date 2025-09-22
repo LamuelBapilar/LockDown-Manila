@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2ohs4ei6vshu"
-path="res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.ctex"
+path.s3tc="res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.s3tc.ctex"
+path.etc2="res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://Assets/Tilesets/Walls_sides_other.png"
-dest_files=["res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.ctex"]
+dest_files=["res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.s3tc.ctex", "res://.godot/imported/Walls_sides_other.png-8de105aeb731bfbeebde2027505338dc.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/hdr_compression=1

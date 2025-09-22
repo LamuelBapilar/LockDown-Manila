@@ -3,12 +3,11 @@ extends Node2D
 @onready var spawn1: Node2D = $spawn
 @onready var spawn2: Node2D = $spawn2
 @onready var spawn3: Node2D = $spawn3
-var AswangScene := preload("res://Aswang/aswang.tscn") 
+var AswangScene := preload("res://Enemies/Ghoul/ghoul.tscn") 
 var AswangSpawned: int= 0
 
 func _ready():
 	randomize()  # para gumana ang randomness
-
 func _on_spawn_timer_timeout() -> void:
 	AswangSpawned += 1
 	print("Aswang: " + str(AswangSpawned))

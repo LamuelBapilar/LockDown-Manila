@@ -34,3 +34,9 @@ func _ready():
 func _physics_process(_delta):
 	# apply drag slowdown
 	linear_velocity = linear_velocity.move_toward(Vector2.ZERO, deceleration)
+
+func activate():
+	pass
+
+func deactivate():
+	pass
