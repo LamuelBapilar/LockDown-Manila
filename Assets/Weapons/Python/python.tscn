@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0a21m")
 }],
-"loop": true,
+"loop": false,
 "name": &"idle",
 "speed": 1.0
 }, {
@@ -57,9 +57,10 @@ script = ExtResource("2_rgroe")
 position = Vector2(115, -19)
 scale = Vector2(0.0712984, 0.0686385)
 sprite_frames = SubResource("SpriteFrames_3xuig")
-animation = &"muzzle"
+animation = &"idle"
 
 [node name="RPM" type="Timer" parent="."]
+process_callback = 0
 wait_time = 0.1
 
 [node name="Reload" type="Timer" parent="."]

@@ -114,6 +114,14 @@ ui_cycle={
 2d_physics/layer_5="Casing"
 2d_physics/layer_6="Wall"
 
+[navigation]
+
+2d/default_cell_size=16.0
+
+[physics]
+
+2d/run_on_separate_thread=true
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

@@ -2,8 +2,8 @@ extends Node2D
 
 @export var Casing: PackedScene = preload("res://Bullet_Casing/Casing.tscn")
 @export var Shell: PackedScene = preload("res://Bullet_Shell/Shells.tscn")
-@export var casing_pool_size: int = 300
-@export var shell_pool_size: int = 100
+@export var casing_pool_size: int = 250
+@export var shell_pool_size: int = 70
 var casing_pool: Array = []
 var shell_pool: Array = []
 

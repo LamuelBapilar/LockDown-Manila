@@ -24,17 +24,19 @@ extends CharacterBody2D
 @export var running_stamina_reduction: float = 0.25
 @export var walkspeed := 120
 @export var runspeed := 200
+@export var fps_limit := 80
 var decibels: int = 0
 var gunshot_decibels: int = 0
+
 
 func _ready():
 	randomize()
 	player.play("idle")
-	#Engine.max_fps = 60
+	Engine.max_fps = fps_limit
 	animation_player_shader = player.material.duplicate()
 	player.material = animation_player_shader
 
-func _process(_delta):
+func _physics_process(_delta):
 	
 	fps.text = "FPS:" + str(Engine.get_frames_per_second())
 	
@@ -74,8 +76,10 @@ func _process(_delta):
 	# Flip sprite depending on mouse cursor direction
 	if get_global_mouse_position().x < global_position.x:
 		player.flip_h = true
+		player.z_index = 5
 	else:
 		player.flip_h = false
+		player.z_index = -1
 	
 	move_and_slide()
 	noise_generator(decibels)

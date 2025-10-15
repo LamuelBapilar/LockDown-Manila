@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-@export var speed: float = 350.0
+@export var speed: float = 200.0 * randf_range(1.0, 2.5)
 @export var collision_timeout: float = 0.5
 @export var lifetime: float = 15.0
 @export var deceleration: float = 8.0  
@@ -23,6 +23,7 @@ func activate():
 	var mouse_pos = get_global_mouse_position()
 	var gun_dir = (mouse_pos - global_position).normalized()
 	set_collision_mask_value(2, false)
+	z_index = 8
 	
 	# casing direction = gun_dir rotated +90° (or -90° depende saan lalabas)
 	var eject_base = gun_dir.rotated(deg_to_rad(90))    

@@ -22,7 +22,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0a21m")
 }],
-"loop": true,
+"loop": false,
 "name": &"idle",
 "speed": 1.0
 }, {
@@ -62,6 +62,7 @@ sprite_frames = SubResource("SpriteFrames_78jbl")
 animation = &"muzzle"
 
 [node name="RPM" type="Timer" parent="."]
+process_callback = 0
 wait_time = 0.1
 
 [node name="Reload" type="Timer" parent="."]
@@ -71,8 +72,8 @@ wait_time = 0.4
 position = Vector2(42.5, -5)
 
 [node name="PointLight2D" type="PointLight2D" parent="Barrel"]
-position = Vector2(28.75, 1.90735e-06)
-scale = Vector2(15, 15)
+position = Vector2(58.75, 1.25)
+scale = Vector2(10.5469, 8.61328)
 color = Color(0.727047, 0.717668, 0.296869, 1)
 energy = 2.0
 texture = SubResource("GradientTexture2D_kxim2")

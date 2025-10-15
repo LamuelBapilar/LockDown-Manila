@@ -3,10 +3,12 @@ extends CharacterBody2D
 # External resource
 @onready var Player: CharacterBody2D = get_node("../Player")
 @onready var bloodsplatter: PackedScene = preload("res://Blood/blood_splatter.tscn")
+@onready var Map = get_tree().current_scene
 
 # Internal resource
-@onready var animation: AnimatedSprite2D = $Animation
-@onready var dead_sprite: Sprite2D = $Dead
+@onready var animation_manager: Node2D = $AnimationManager
+@onready var animation: AnimatedSprite2D = $AnimationManager/Animation
+@onready var dead_sprite: Sprite2D = $AnimationManager/Dead
 @onready var animation_ghoul_shader: ShaderMaterial = animation.material
 @onready var hurtbox: Area2D = $HurtBox
 @onready var hitbox: Area2D = $HitBox
@@ -19,6 +21,7 @@ extends CharacterBody2D
 @onready var debug_indicator: RichTextLabel = $debug
 @onready var debug_indicator_timer: Timer = $debug/Timer
 
+
 # Editable Data
 @export var health: float = 100.0
 @export var speed: float = 140
@@ -28,11 +31,12 @@ extends CharacterBody2D
 # Not Editable Data
 var canMove: bool = true
 var isAlive: bool = true
+var isDead = false
 var canAttack: bool = true
 var isAttacking: bool = false
 var target: Node = null
 var damage_taken: int = 0
-var path_update_interval: float = 0.2 * randf_range(1.0, 1.5) # seconds
+var path_update_interval: float = 0.5 * randf_range(1.0, 1.5) # seconds
 var path_update_timer: float = 0.0
 
 
@@ -41,9 +45,7 @@ func _ready() -> void:
 	animation_ghoul_shader = animation.material.duplicate()
 	animation.material = animation_ghoul_shader
 	animation.play("idle")
-	dead_sprite.hide()
-	
-	set_process(false)
+	dead_sprite.visible = false
 	pathfind.velocity_computed.connect(_on_pathfinding_velocity_computed)
 
 
@@ -121,6 +123,7 @@ func take_damage(damage_received):
 	
 	if health <= 0:
 		isAlive = false
+		verify_dead()
 		walk_sfx.stop()
 		self.collision_mask = 0
 		pathfind.avoidance_layers = 0
@@ -128,9 +131,17 @@ func take_damage(damage_received):
 		hurtbox.set_deferred("monitorable", false)
 		hurtbox.collision_layer = 0
 		set_physics_process(false)
-		animation.hide()
-		dead_sprite.show()
+		animation.visible = false
+		dead_sprite.visible = true
 		despawntimer.start()
+
+func verify_dead():
+	if !isAlive and !isDead:
+		Map.alive_ghouls -= 1
+		isDead = true
+		print("counted")
+	else:
+		return
 
 func flash_white():
 	animation_ghoul_shader.set_shader_parameter("flash_strength", 1.0)
@@ -173,3 +184,17 @@ func _on_hit_box_area_exited(detected_hurtbox: Area2D) -> void:
 func _on_attack_timer_timeout() -> void:
 	canAttack = true
 	isAttacking = false
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
+	path_update_interval = 0.5 * randf_range(1.0, 1.5) # seconds
+	animation_manager.visible = true
+	$HitBox/CollisionShape2D.disabled = false
+	$Collision.disabled = false
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	path_update_interval = 5.0 * randf_range(1.0, 1.5) # seconds
+	animation_manager.visible = false
+	$HitBox/CollisionShape2D.disabled = true
+	$Collision.disabled = true

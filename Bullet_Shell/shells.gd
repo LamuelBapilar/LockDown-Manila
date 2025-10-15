@@ -11,6 +11,7 @@ func _ready():
 	var mouse_pos = get_global_mouse_position()
 	var gun_dir = (mouse_pos - global_position).normalized()
 	set_collision_mask_value(2, false)
+	z_index = 8
 	
 	# casing direction = gun_dir rotated +90° (or -90° depende saan lalabas)
 	var eject_base = gun_dir.rotated(deg_to_rad(90))    

@@ -21,7 +21,7 @@ extends Sprite2D
 var gun_size: float = 0.55
 var can_fire: bool = true
 var isloaded: bool = true
-var recoil_shake: float = 20
+var recoil_shake: float = 15
 var recoil_shake_duration: float = 0.1
 var gun_noise: int = 350 # how loud the gun
 var mag_size: int = 30 
