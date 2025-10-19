@@ -15,13 +15,14 @@ extends CharacterBody2D
 @onready var animation_player_shader = player.material
 @onready var hud = $HUD
 @onready var fps = $HUD/Control/FPS
+#@onready var flashlight = $flashlight
 
 @export var isAlive = true
 @export var isMoving = false
 @export var health: float = clampf(100.0, 0.0, 100.0)
 @export var stamina: float = clampf(100.0, 0.0, 100.0)
 @export var stamina_recovery: float = 0.2
-@export var running_stamina_reduction: float = 0.25
+@export var running_stamina_reduction: float = 0.35
 @export var walkspeed := 120
 @export var runspeed := 200
 @export var fps_limit := 80
@@ -80,6 +81,9 @@ func _physics_process(_delta):
 	else:
 		player.flip_h = false
 		player.z_index = -1
+	 
+	#var direction = get_global_mouse_position() - flashlight.global_position
+	#flashlight.rotation = direction.angle()
 	
 	move_and_slide()
 	noise_generator(decibels)

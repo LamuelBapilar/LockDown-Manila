@@ -75,6 +75,7 @@ scale = Vector2(12, 12)
 color = Color(0.727047, 0.717668, 0.296869, 1)
 energy = 2.0
 texture = SubResource("GradientTexture2D_5012g")
+texture_scale = 2.0
 
 [node name="FlashTimer" type="Timer" parent="Barrel/PointLight2D"]
 wait_time = 0.05

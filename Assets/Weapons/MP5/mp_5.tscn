@@ -38,7 +38,7 @@ animations = [{
 }]
 
 [sub_resource type="Gradient" id="Gradient_icfuh"]
-offsets = PackedFloat32Array(0.0175439, 0.859649)
+offsets = PackedFloat32Array(0, 0.859649)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_j83i3"]
@@ -75,7 +75,7 @@ position = Vector2(40, -6.63598e-06)
 scale = Vector2(5, 5)
 color = Color(0.632911, 0.624039, 0.240778, 1)
 energy = 2.0
-shadow_item_cull_mask = 2
+shadow_item_cull_mask = 3
 texture = SubResource("GradientTexture2D_j83i3")
 
 [node name="FlashTimer" type="Timer" parent="Barrel/PointLight2D"]
