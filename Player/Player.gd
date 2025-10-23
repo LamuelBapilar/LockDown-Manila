@@ -22,7 +22,7 @@ extends CharacterBody2D
 @export var health: float = clampf(100.0, 0.0, 100.0)
 @export var stamina: float = clampf(100.0, 0.0, 100.0)
 @export var stamina_recovery: float = 0.2
-@export var running_stamina_reduction: float = 0.35
+@export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
 @export var runspeed := 200
 @export var fps_limit := 80

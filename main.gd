@@ -3,6 +3,9 @@ extends Node2D
 @onready var spawn1: Node2D = $spawn1
 @onready var spawn2: Node2D = $spawn2
 @onready var spawn3: Node2D = $spawn3
+@onready var spawn4: Node2D = $spawn4
+@onready var spawn5: Node2D = $spawn5
+@onready var spawn6: Node2D = $spawn6
 
 var AswangScene := preload("res://Enemies/Ghoul/ghoul.tscn") 
 var AswangSpawned: int= 0
@@ -22,6 +25,18 @@ func _on_spawn_timer_2_timeout() -> void:
 
 func _on_spawn_timer_3_timeout() -> void:
 	spawn_enemy(spawn3)
+
+
+func _on_spawn_timer_4_timeout() -> void:
+	spawn_enemy(spawn4)
+
+
+func _on_spawn_timer_5_timeout() -> void:
+	spawn_enemy(spawn5)
+
+
+func _on_spawn_timer_6_timeout() -> void:
+	spawn_enemy(spawn6)
 
 
 func spawn_enemy(spawn: Node2D):
