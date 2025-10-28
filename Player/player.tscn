@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3 uid="uid://d3t63m1woco41"]
+[gd_scene load_steps=69 format=3 uid="uid://d3t63m1woco41"]
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ph1j81fbpbgu" path="res://weapon.gd" id="8_dx0e4"]
 [ext_resource type="AudioStream" uid="uid://cq808aaxercib" path="res://Assets/SFX/smg_reload.wav" id="9_jm5j8"]
 [ext_resource type="Texture2D" uid="uid://wtcmamxxmkgi" path="res://Assets/Weapons/Crossair_Pointer_Active.png" id="10_7hik5"]
+[ext_resource type="AudioStream" uid="uid://cb2ijn38d0ruj" path="res://Assets/SFX/purchase.mp3" id="10_b1ygp"]
 [ext_resource type="Texture2D" uid="uid://834q5f77orab" path="res://Assets/Weapons/Crossair_Up.png" id="11_qtqh7"]
 [ext_resource type="Texture2D" uid="uid://bqp78qgwkhg5" path="res://Assets/Weapons/Crossair_Down.png" id="12_2wuci"]
 [ext_resource type="Texture2D" uid="uid://dgq0nhffw3lor" path="res://Assets/Weapons/Crossair_Left.png" id="13_iruf7"]
@@ -466,6 +467,9 @@ wait_time = 0.5
 [node name="Switch_gunSFX" type="AudioStreamPlayer2D" parent="Weapon"]
 stream = ExtResource("9_jm5j8")
 pitch_scale = 3.0
+
+[node name="Buy_gunSFX" type="AudioStreamPlayer2D" parent="Weapon"]
+stream = ExtResource("10_b1ygp")
 
 [node name="Crossair" type="Sprite2D" parent="Weapon"]
 z_index = 5

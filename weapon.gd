@@ -19,8 +19,8 @@ var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
 var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
 # Resource preload types
-var primary: PackedScene = Python
-var secondary: PackedScene = R870
+var primary: PackedScene = G17
+var secondary: PackedScene = G17
 
 # Instances
 var primary_instance: Node2D
@@ -30,6 +30,7 @@ var queued_instance: Node2D
 
 @onready var switch_gun: Timer = $Switch_gun
 @onready var switchSFX: AudioStreamPlayer2D = $Switch_gunSFX
+@onready var buySFX: AudioStreamPlayer2D = $Buy_gunSFX
 @onready var weapon: Node = $"."
 
 func _ready() -> void:
@@ -145,3 +146,21 @@ func handle_range():
 		crossaileft.offset.x =  -current_range_distance * 0.1 - current_accuracy
 		crossairright.offset.x = current_range_distance * 0.1 + current_accuracy
 	
+
+func buy_gun(weapon):
+	var weapon_instance = weapon.instantiate() as Node2D
+	
+	if equipped_instance == primary_instance:
+		if primary_instance and primary_instance.is_inside_tree():
+			primary_instance.queue_free() # delete the weapons node 
+		primary_instance = weapon_instance
+		add_child(primary_instance) # replace with the new weapon node
+		equipped_instance = primary_instance 
+		buySFX.play()
+	else:
+		if secondary_instance and secondary_instance.is_inside_tree():
+			secondary_instance.queue_free() # delete the weapons nod
+		secondary_instance = weapon_instance 
+		add_child(secondary_instance) # replace with the new weapon node
+		equipped_instance = secondary_instance
+		buySFX.play()
