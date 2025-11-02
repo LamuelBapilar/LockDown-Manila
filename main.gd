@@ -7,6 +7,7 @@ extends Node2D
 @onready var spawn5: Node2D = $spawn5
 @onready var spawn6: Node2D = $spawn6
 
+var DuckScene := preload("res://Enemies/Duck/Duck.tscn") 
 var AswangScene := preload("res://Enemies/Ghoul/ghoul.tscn") 
 var AswangSpawned: int= 0
 var alive_ghouls_allowed: int = 40
@@ -40,15 +41,22 @@ func _on_spawn_timer_6_timeout() -> void:
 
 
 func spawn_enemy(spawn: Node2D):
+	var randnum = randi_range(1, 10)
 	var target_spawn = spawn
+	var new_mob
 	
 	if alive_ghouls <= alive_ghouls_allowed:
 		AswangSpawned += 1
 		alive_ghouls += 1
-		var new_aswang = AswangScene.instantiate()
+		
+		if randnum >= 9:
+			new_mob = DuckScene.instantiate()
+		else:
+			new_mob = AswangScene.instantiate()
+		
 		var offset = Vector2(
 			randf_range(-50, 50),  # X offset
 			randf_range(-30, 30)   # Y offset
 		)
-		new_aswang.global_position = target_spawn.global_position + offset
-		add_child(new_aswang)
+		new_mob.global_position = target_spawn.global_position + offset
+		add_child(new_mob)
