@@ -1,4 +1,4 @@
-[gd_scene load_steps=63 format=4 uid="uid://tpc76ofe6e5c"]
+[gd_scene load_steps=62 format=4 uid="uid://tpc76ofe6e5c"]
 
 [ext_resource type="Script" uid="uid://ia1ph8cp4t55" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="Script" uid="uid://qwm4h2k1b4sr" path="res://nav_spawn.gd" id="2_20pc6"]
@@ -19,7 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://dmnqunheybvvm" path="res://Weapon_Spawn/R870/r_870_spawn.tscn" id="17_sc1dx"]
 [ext_resource type="PackedScene" uid="uid://bnmpipr57ujfp" path="res://Weapon_Spawn/Python/python_spawn.tscn" id="18_kjvhd"]
 [ext_resource type="PackedScene" uid="uid://n41rcv6a1cia" path="res://Weapon_Spawn/MP5/mp_5_spawn.tscn" id="19_5tuhn"]
-[ext_resource type="PackedScene" uid="uid://1duc0ev123mm" path="res://Enemies/Duck/Duck.tscn" id="20_2gh4u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fpfj3"]
 texture = ExtResource("6_lgr22")
@@ -2088,8 +2087,6 @@ position = Vector2(1205, -90)
 
 [node name="mp5_spawn" parent="." instance=ExtResource("19_5tuhn")]
 position = Vector2(1987, 729)
-
-[node name="Duck" parent="." instance=ExtResource("20_2gh4u")]
 
 [connection signal="timeout" from="spawn1/Spawn Timer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="spawn2/Spawn Timer2" to="." method="_on_spawn_timer_2_timeout"]

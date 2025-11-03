@@ -3,6 +3,7 @@ extends CharacterBody2D
 # External resource
 @onready var Player: CharacterBody2D = get_node("../Player")
 @onready var bloodsplatter: PackedScene = preload("res://Blood/blood_splatter.tscn")
+@onready var flesh_scene = preload("res://Gore/Flesh/flesh.tscn")
 @onready var Map = get_tree().current_scene
 
 # Internal resource
@@ -120,6 +121,8 @@ func take_damage(damage_received):
 		var pitch = randf_range(2, 2.5)
 		hit_sfx.pitch_scale = pitch
 		hit_sfx.play()
+		spawn_flesh()
+		
 	
 	if health <= 0:
 		isAlive = false
@@ -134,6 +137,10 @@ func take_damage(damage_received):
 		animation.visible = false
 		dead_sprite.visible = true
 		despawntimer.start()
+		
+		for i in range(3):
+			spawn_flesh()
+
 
 func verify_dead():
 	if !isAlive and !isDead:
@@ -147,6 +154,11 @@ func flash_white():
 	animation_ghoul_shader.set_shader_parameter("flash_strength", 1.0)
 	await get_tree().create_timer(0.05).timeout
 	animation_ghoul_shader.set_shader_parameter("flash_strength", 0.0)
+
+func spawn_flesh():
+	var flesh = flesh_scene.instantiate()
+	get_tree().current_scene.add_child(flesh)
+	flesh.global_position = global_position
 
 func damage_dealt(hit_damage):
 	debug_indicator.clear()

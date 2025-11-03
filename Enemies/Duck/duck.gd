@@ -29,6 +29,8 @@ extends CharacterBody2D
 @export var speed: float = 250
 @export var damage: float = 100
 @export var attack_distance: float = 25.0
+@export var explosion_force: float = 1500.0
+@export var explosion_radius: float = 200.0
 
 # Not Editable Data
 var canMove: bool = true
@@ -177,6 +179,12 @@ func attack_target() -> void:
 						enemy.take_damage(damage - 75.0)
 					else:
 						enemy.take_damage(damage)
+			if area.name == "PhysicsArea":
+				var parent_body = area.get_parent()
+				var dir = (parent_body.global_position - global_position).normalized()
+				var dist = global_position.distance_to(parent_body.global_position)
+				var force = explosion_force * (1.0 - clamp(dist / explosion_radius, 0.0, 1.0))
+				parent_body.apply_impulse(dir * force)
 		hitboxrange.energy = 0
 		take_damage(damage)
 
@@ -187,6 +195,7 @@ func _on_hit_box_area_entered(detected_hurtbox: Area2D) -> void:
 		target = detected_hurtbox.get_parent()
 		if target != self and isexploding:
 			target.take_damage(damage)
+
 
 func _on_hit_box_area_exited(detected_hurtbox: Area2D) -> void:
 	if detected_hurtbox.name == "HurtBox":

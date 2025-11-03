@@ -389,7 +389,7 @@ shape = SubResource("RectangleShape2D_fylei")
 
 [node name="HitBox" type="Area2D" parent="."]
 collision_layer = 4
-collision_mask = 6
+collision_mask = 22
 
 [node name="Range" type="PointLight2D" parent="HitBox"]
 position = Vector2(3.33337, -4.99998)
