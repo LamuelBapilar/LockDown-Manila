@@ -5,6 +5,7 @@ const Shell = preload("res://Bullet_Shell/Shells.tscn")
 
 @onready var user_camera = $"../../Camera2D"
 @onready var user_crossair = $"../../Weapon"
+@onready var user_hud = $"../../HUD"
 @onready var user = $"../.."
 @onready var muzzle = $AnimatedSprite2D
 @onready var muzzleflash = $Barrel/PointLight2D
@@ -27,7 +28,9 @@ var recoil_shake: float = 60
 var recoil_shake_duration: float = 0.2
 var gun_noise: int = 700 # how loud the gun
 var mag_size: int = 8 # gun capcaity
+var mags: int = 4 * mag_size # extra mags for gun
 var bullets: int = clamp(8, 0, mag_size) # current ammo in the mag
+var spare_bullets: int = clamp(mags , 0, mags) # gun spare bullets
 var pellets = 8 # how many pellets inside a bullet
 var damage: int = 25 # initial damage
 var range_to_meter = 10
@@ -36,9 +39,11 @@ var penetration: int = 100 # penetration chance for the example is 10 or 10%
 var accuracy: float = 5.0  # default accuracy penalty
 var current_recoil: float = 0 # current accuracy penaltyWW
 var max_recoil: float = 100.0 # max accuracy penalty
+var running_max_recoil: float = 100.0 # max accuracy penalty while running
 var recoil_increment: float = 1 # additional accuracy penalty per shot
+var running_recoil_increment: float = 1.5 # additional accuracy penalty per shot while running
 var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
-
+var cycle_status
 
 func _ready() -> void:
 	muzzle.play("idle")
@@ -50,8 +55,17 @@ func _process(_delta: float) -> void:
 	
 	look_at(get_global_mouse_position()) # point weapon where the mouse cursor is 
 	
+	#handle crosshair display
 	if user_crossair.has_method("handle_recoil") and current_recoil > accuracy:
 		user_crossair.handle_recoil(current_recoil, accuracy, effective_range)
+	# handle ammo display 
+	if user_hud.has_method("handle_bullets"):
+		user_hud.handle_bullets(bullets, spare_bullets, cycle_status)
+	
+	if iscycled and isloaded:
+		cycle_status = " Cycled"
+	else:
+		cycle_status = " Uncycled"
 	
 	rotation_degrees = wrap(rotation_degrees, 0, 360) # reads ang limits the degrees to 0 - 360 degress (prevents getting above degrees when you keep spinning)
 	
@@ -103,7 +117,11 @@ func gunfire() -> void:
 			var recoil_degrees = randf_range(-current_recoil, current_recoil)
 			var recoil_radians = deg_to_rad(recoil_degrees)
 			bullet_instance.rotation = rotation + recoil_radians
-			current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
+			
+			if Input.is_action_pressed("ui_sprint"):
+				current_recoil = clamp(current_recoil + running_recoil_increment, accuracy, running_max_recoil)
+			else:
+				current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
 	
 		# Random gunshot pitch
 		var pitch = randf_range(1, 1.2)
@@ -138,15 +156,31 @@ func cycle_gun():
 	
 	cycle_sfx.play()
 
-func reload_gun():
+func reload_gun ():
 	if bullets < mag_size and reload.is_stopped():
-		can_fire = false
-		reload.start()
-		reload_sfx.play()
-		if user.has_method("talk_generator"):
-			user.talk_generator("Reloading...")
+		if spare_bullets == 0:
+			if user.has_method("talk_generator"):
+				user.talk_generator("No More Ammo...")
+		else:
+			if user.has_method("talk_generator"):
+				user.talk_generator("Reloading...")
+				can_fire = false
+				reload.start()
+				reload_sfx.play()
 	else:
 		return
+
+func _on_reload_timeout() -> void:
+	
+	bullets += 1
+	spare_bullets -= 1
+	isloaded = true
+	can_fire = true
+	reload.stop()
+	
+	if bullets == 1:
+		cycle_sfx.play()
+		iscycled = true
 
 func _on_rpm_timeout() -> void:
 	can_fire = true
@@ -156,27 +190,11 @@ func _on_rpm_timeout() -> void:
 func _on_flash_timer_timeout() -> void:
 	muzzleflash.energy = 0
 
-func _on_reload_timeout() -> void:
-	
-	bullets += 1
-	isloaded = true
-	can_fire = true
-	reload.stop()
-	
-	if bullets == 1:
-		cycle_sfx.play()
-		iscycled = true
-
 
 func mag_status(ammo):
 	var ammo_percentage = (float(ammo) / float(mag_size)) * 100
 	var ammo_status
-	var cycle_status
 	
-	if iscycled and isloaded:
-		cycle_status = " and Cycled"
-	else:
-		cycle_status = ""
 	
 	if ammo_percentage == 100:
 		ammo_status = "Full Magazine"

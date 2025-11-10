@@ -1,7 +1,8 @@
-[gd_scene load_steps=69 format=3 uid="uid://d3t63m1woco41"]
+[gd_scene load_steps=71 format=3 uid="uid://d3t63m1woco41"]
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
+[ext_resource type="Texture2D" uid="uid://c6mss4tw7qwej" path="res://Assets/Bloody Screen Effects/Blood_Blur_1.png" id="3_o28un"]
 [ext_resource type="Shader" uid="uid://bk0pv07djt3rk" path="res://Player/Player.gdshader" id="3_pylmc"]
 [ext_resource type="Texture2D" uid="uid://c20avxnq870nd" path="res://Assets/Characters/Player_Default_Idle.png" id="4_pbfsw"]
 [ext_resource type="Texture2D" uid="uid://bf1j1alicisvp" path="res://Assets/Characters/Player_Default_Moving.png" id="5_5tmop"]
@@ -18,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://1rtutf876p04" path="res://Assets/SFX/walking.wav" id="15_634y6"]
 [ext_resource type="FontFile" uid="uid://vhlqvbvkvx27" path="res://Assets/Font/SpaceMono-Regular.ttf" id="16_efrwb"]
 [ext_resource type="AudioStream" uid="uid://d1giilhag0hs0" path="res://Assets/SFX/crush.wav" id="17_hiqhm"]
+[ext_resource type="AudioStream" uid="uid://bdwtbrbskli85" path="res://Assets/SFX/HeartSFX.mp3" id="20_n471f"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j4qnp"]
 
@@ -345,6 +347,20 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="HurtEffect" type="TextureRect" parent="HUD/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.00138889
+anchor_right = 0.96375
+anchor_bottom = 1.0
+offset_right = 46.3999
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_o28un")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="HealthBar" type="ProgressBar" parent="HUD/Control"]
 z_index = 1
 layout_mode = 0
@@ -393,11 +409,21 @@ show_percentage = false
 
 [node name="FPS" type="Label" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 265.0
-offset_top = 10.0
-offset_right = 305.0
-offset_bottom = 33.0
+offset_left = 1213.0
+offset_top = 3.0
+offset_right = 1253.0
+offset_bottom = 26.0
 text = "FPS:"
+
+[node name="Ammo" type="Label" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 268.0
+offset_top = 9.0
+offset_right = 308.0
+offset_bottom = 32.0
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 z_index = -1
@@ -512,8 +538,12 @@ stream = ExtResource("17_hiqhm")
 volume_db = 3.0
 max_distance = 500.0
 
+[node name="HeartSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("20_n471f")
+
 [connection signal="timeout" from="HUD/Control/HealthBar/DamageBar/DamageTimer" to="HUD" method="_on_damage_timer_timeout"]
 [connection signal="timeout" from="Gunshot/GunshotTimer" to="." method="_on_gunshot_timer_timeout"]
 [connection signal="timeout" from="Weapon/Switch_gun" to="Weapon" method="_on_switch_gun_timeout"]
 [connection signal="finished" from="WalkingSFX" to="." method="_on_walking_sfx_finished"]
 [connection signal="timeout" from="Talk/TalkTimer" to="." method="_on_talk_timer_timeout"]
+[connection signal="finished" from="HeartSFX" to="." method="_on_heart_sfx_finished"]

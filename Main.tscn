@@ -2014,7 +2014,7 @@ autostart = true
 path_postprocessing = 1
 
 [node name="Player" parent="." instance=ExtResource("6_3dxm6")]
-position = Vector2(-34, 134)
+position = Vector2(-9, 336)
 
 [node name="BulletPool" type="Node2D" parent="."]
 position = Vector2(-72, -688)

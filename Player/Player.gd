@@ -10,17 +10,20 @@ extends CharacterBody2D
 @onready var talk_timer = $Talk/TalkTimer
 @onready var walk_sfx = $WalkingSFX
 @onready var hit_sfx = $HitSFX
+@onready var heart_sfx = $HeartSFX
 @onready var hurtbox = $HurtBox
 @onready var bloodsplatter = preload("res://Blood/blood_splatter.tscn")
 @onready var animation_player_shader = player.material
 @onready var hud = $HUD
 @onready var fps = $HUD/Control/FPS
+@onready var hurteffect = $HUD/Control/HurtEffect
 #@onready var flashlight = $flashlight
 
 @export var isAlive = true
 @export var isMoving = false
 @export var health: float = clampf(100.0, 0.0, 100.0)
 @export var stamina: float = clampf(100.0, 0.0, 100.0)
+@export var health_recovery: float = 0.01
 @export var stamina_recovery: float = 0.2
 @export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
@@ -36,8 +39,9 @@ func _ready():
 	Engine.max_fps = fps_limit
 	animation_player_shader = player.material.duplicate()
 	player.material = animation_player_shader
+	hurteffect.modulate.a = 0
 
-func _physics_process(_delta):
+func _physics_process(delta):
 	
 	fps.text = "FPS:" + str(Engine.get_frames_per_second())
 	
@@ -46,9 +50,6 @@ func _physics_process(_delta):
 		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 	)
 	
-	if stamina < 100.0 and !Input.is_action_pressed("ui_sprint"):
-		stamina += stamina_recovery
-		hud.handle_stamina(stamina)
 	
 	if input_vector.length() > 0:
 		input_vector = input_vector.normalized()
@@ -56,7 +57,7 @@ func _physics_process(_delta):
 		if Input.is_action_pressed("ui_sprint") and stamina > 0.0:
 			velocity = input_vector * runspeed
 			stamina -= running_stamina_reduction
-			hud.handle_stamina(stamina)
+			hud.handle_stamina_health(stamina, health)
 			player.play("run")
 			isMoving = true
 			decibels = 150
@@ -84,9 +85,33 @@ func _physics_process(_delta):
 	 
 	#var direction = get_global_mouse_position() - flashlight.global_position
 	#flashlight.rotation = direction.angle()
-	
+	health_indicator()
 	move_and_slide()
 	noise_generator(decibels)
+
+func health_indicator():
+	var effect_visibility = 0.0
+	
+	if health < 20.0:
+		effect_visibility = 0.6
+		if not heart_sfx.playing:
+			heart_sfx.play()
+	else:
+		effect_visibility = 0.0
+		if heart_sfx.playing:
+			heart_sfx.stop()
+	
+	if stamina < 100.0 and !Input.is_action_pressed("ui_sprint"):
+		stamina += stamina_recovery
+	if health < 100.0:
+		health += health_recovery
+	hud.handle_stamina_health(stamina, health)
+	
+	if hurteffect.modulate.a > effect_visibility:
+		hurteffect.modulate.a -= 0.05
+	if hurteffect.modulate.a < effect_visibility:
+		hurteffect.modulate.a += 0.05
+
 
 func noise_generator(sound):
 	if sound >= 0:
@@ -142,7 +167,7 @@ func take_damage(damage):
 		blood.global_position = global_position
 		blood.rotation = rotation
 		get_tree().current_scene.add_child(blood)
-		flash_white()
+		hurt_effect()
 
 		var pitch = randf_range(1, 1.2)
 		hit_sfx.pitch_scale = pitch
@@ -152,9 +177,17 @@ func take_damage(damage):
 		isAlive = false
 		walk_sfx.stop()
 		hurtbox.monitorable = false
+		health_recovery = 0.0
 
 
-func flash_white():
+func hurt_effect():
 	animation_player_shader.set_shader_parameter("flash_strength", 1.0)
+	hurteffect.modulate.a = 1.0
 	await get_tree().create_timer(0.05).timeout
 	animation_player_shader.set_shader_parameter("flash_strength", 0.0)
+
+
+func _on_heart_sfx_finished() -> void:
+	var pitch = randf_range(0.9, 1.2)
+	heart_sfx.pitch_scale = pitch
+	heart_sfx.play()

@@ -28,7 +28,7 @@ extends CharacterBody2D
 @export var health: float = 10.0
 @export var speed: float = 250
 @export var damage: float = 100
-@export var attack_distance: float = 25.0
+@export var attack_distance: float = 35.0
 @export var explosion_force: float = 1500.0
 @export var explosion_radius: float = 200.0
 
@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 		var distance_to_player = global_position.distance_to(Player.global_position)
 		path_update_timer -= delta
 	
-		if distance_to_player <= attack_distance and canAttack and target != null:
+		if distance_to_player <= attack_distance and canAttack:
 			attack_target()
 		else:
 			navigate_to_enemy()
@@ -156,37 +156,36 @@ func _on_despawn_timer_timeout() -> void:
 # Attacking Enemy Function
 func attack_target() -> void:
 	velocity = Vector2.ZERO
-	if target.has_method("take_damage"):
-		canAttack = false
-		canMove = false
-		isAttacking = true
-		attacktimer.start()
-		movetimer.start()
-		animation.play("attack")
-		hitboxrange.energy = 1
-		laugh_sfx.play()
-		await animation.animation_finished # wait for animation to be finish
+	canAttack = false
+	canMove = false
+	isAttacking = true
+	attacktimer.start()
+	movetimer.start()
+	animation.play("attack")
+	hitboxrange.energy = 1
+	laugh_sfx.play()
+	await animation.animation_finished # wait for animation to be finish
+	
+	explosion.play("explode")
+	pop_sfx.play()
+	laugh_sfx.stop()
 		
-		explosion.play("explode")
-		pop_sfx.play()
-		laugh_sfx.stop()
-		
-		for area in hitbox.get_overlapping_areas():
-			if area.name == "HurtBox":
-				var enemy = area.get_parent()
-				if enemy != self and enemy.has_method("take_damage"):
-					if enemy.name == "Player":
-						enemy.take_damage(damage - 75.0)
-					else:
-						enemy.take_damage(damage)
-			if area.name == "PhysicsArea":
-				var parent_body = area.get_parent()
-				var dir = (parent_body.global_position - global_position).normalized()
-				var dist = global_position.distance_to(parent_body.global_position)
-				var force = explosion_force * (1.0 - clamp(dist / explosion_radius, 0.0, 1.0))
-				parent_body.apply_impulse(dir * force)
-		hitboxrange.energy = 0
-		take_damage(damage)
+	for area in hitbox.get_overlapping_areas():
+		if area.name == "HurtBox":
+			var enemy = area.get_parent()
+			if enemy != self and enemy.has_method("take_damage"):
+				if enemy.name == "Player":
+					enemy.take_damage(damage - 75.0)
+				else:
+					enemy.take_damage(damage)
+		if area.name == "PhysicsArea":
+			var parent_body = area.get_parent()
+			var dir = (parent_body.global_position - global_position).normalized()
+			var dist = global_position.distance_to(parent_body.global_position)
+			var force = explosion_force * (1.0 - clamp(dist / explosion_radius, 0.0, 1.0))
+			parent_body.apply_impulse(dir * force)
+	hitboxrange.energy = 0
+	take_damage(damage)
 
 
 

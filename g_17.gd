@@ -5,6 +5,7 @@ extends Sprite2D
 
 @onready var user_camera = $"../../Camera2D"
 @onready var user_crossair = $"../../Weapon"
+@onready var user_hud = $"../../HUD"
 @onready var user = $"../.."
 @onready var muzzle = $AnimatedSprite2D
 @onready var muzzleflash = $Barrel/PointLight2D
@@ -25,7 +26,9 @@ var recoil_shake: float = 15
 var recoil_shake_duration: float = 0.1
 var gun_noise: int = 350 # how loud the gun
 var mag_size: int = 17 # gun capcaity
+var mags: int = 4 * mag_size # extra mags for gun
 var bullets: int = clamp(17, 0, mag_size) # current ammo in the mag
+var spare_bullets: int = clamp(mags , 0, mags) # gun spare bullets
 var damage: int = 25 # initial damage
 var range_to_meter = 10
 var effective_range = 15 * range_to_meter # effective range of the gun in game meters (this will multiplied by 10 for game adjustment)
@@ -33,7 +36,9 @@ var penetration: int = 10 # penetration chance for the example is 10 or 10%
 var accuracy: float = 5.0  # default accuracy penalty
 var current_recoil: float = 0 # current accuracy penalty
 var max_recoil: float = 10.0 # max accuracy penalty
+var running_max_recoil: float = 20.0 # max accuracy penalty
 var recoil_increment: float = 5 # additional accuracy penalty per shot
+var running_recoil_increment: float = 8
 var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
 
 
@@ -47,8 +52,12 @@ func _process(_delta: float) -> void:
 	
 	look_at(get_global_mouse_position()) # point weapon where the mouse cursor is 
 	
+	#handle crosshair display
 	if user_crossair.has_method("handle_recoil") and current_recoil > accuracy:
 		user_crossair.handle_recoil(current_recoil, accuracy, effective_range)
+	# handle ammo display 
+	if user_hud.has_method("handle_bullets"):
+		user_hud.handle_bullets(bullets, spare_bullets, "")
 	
 	rotation_degrees = wrap(rotation_degrees, 0, 360) # reads ang limits the degrees to 0 - 360 degress (prevents getting above degrees when you keep spinning)
 	
@@ -89,8 +98,12 @@ func gunfire() -> void:
 		# Increase recoil per shot (pero cap sa max) and put send bullet penetration
 		var recoil_degrees = randf_range(-current_recoil, current_recoil)
 		var recoil_radians = deg_to_rad(recoil_degrees)
-		current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
 		
+		if Input.is_action_pressed("ui_sprint"):
+			current_recoil = clamp(current_recoil + running_recoil_increment, accuracy, running_max_recoil)
+		else:
+			current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
+			
 		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range)
 		
 		# Random gunshot pitch
@@ -116,13 +129,31 @@ func gunfire() -> void:
 
 func reload_gun ():
 	if bullets < mag_size and reload.is_stopped():
-		can_fire = false
-		reload.start()
-		reload_sfx.play()
-		if user.has_method("talk_generator"):
-			user.talk_generator("Reloading...")
+		if spare_bullets == 0:
+			if user.has_method("talk_generator"):
+				user.talk_generator("No More Ammo...")
+		else:
+			if user.has_method("talk_generator"):
+				user.talk_generator("Reloading...")
+				can_fire = false
+				reload.start()
+				reload_sfx.play()
 	else:
 		return
+
+func _on_reload_timeout() -> void:
+	var needed_bullets = mag_size - bullets
+	
+	if spare_bullets < needed_bullets:
+		bullets += spare_bullets
+		spare_bullets -= spare_bullets
+	else:
+		bullets += needed_bullets
+		spare_bullets -= needed_bullets
+	
+	isloaded = true
+	can_fire = true
+	reload.stop()
 
 func _on_rpm_timeout() -> void:
 	can_fire = true
@@ -132,11 +163,7 @@ func _on_rpm_timeout() -> void:
 func _on_flash_timer_timeout() -> void:
 	muzzleflash.energy = 0
 
-func _on_reload_timeout() -> void:
-	bullets = mag_size
-	isloaded = true
-	can_fire = true
-	reload.stop()
+
 
 func mag_status(ammo):
 	var ammo_percentage = (float(ammo) / float(mag_size)) * 100
