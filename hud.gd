@@ -7,9 +7,17 @@ extends CanvasLayer
 @onready var staminabar = $Control/HealthBar/StaminaBar
 
 @onready var ammolabel = $Control/Ammo
+@onready var ammocounter = $Control/Ammo/AmmoCounter
+var bullethhudScene := preload("res://Bullet_Hud/Bullet_Hud.tscn")
+var bullet_png := preload("res://Assets/Weapons/bullet_display.png") 
+var shell_png := preload("res://Assets/Weapons/Shell_display.png")
 
 var current_HP = 100.0
 var current_stamina = 100.0
+var current_bullet_hud_texture = bullet_png
+
+func _ready() -> void:
+	spawn_bullets_hud(200)
 
 func damage_HP(health):
 	current_HP = health
@@ -26,6 +34,41 @@ func handle_stamina_health(stamina, health):
 	staminabar.value = stamina
 	healthbar.value = health
 
-func handle_bullets(current_bullets, spare_bullets, status):
+func handle_bullets(current_bullets, spare_bullets, status, texture):
 	var current_ammo: String = str(current_bullets) + " / " + str(spare_bullets) + " " + str(status)
 	ammolabel.text = current_ammo
+	update_bullet_hud(current_bullets)
+	update_bullet_hud_texture(texture)
+
+
+func spawn_bullets_hud(amount: int):
+	for i in range(amount):
+		var bullet = bullethhudScene.instantiate()
+		bullet.visible = false
+		ammocounter.add_child(bullet)
+
+
+func update_bullet_hud(amount: int):
+	for i in range(ammocounter.get_child_count()):
+		var bullet = ammocounter.get_child(i)
+		if bullet.visible != (i < amount):
+			bullet.visible = i < amount
+
+
+func update_bullet_hud_texture(texture):
+	var chosen_texture
+	
+	match texture:
+		"bullet_png":
+			chosen_texture = bullet_png
+		"shell_png":
+			chosen_texture = shell_png
+	
+	if current_bullet_hud_texture != chosen_texture:
+		for i in range(ammocounter.get_child_count()):
+			var bullet = ammocounter.get_child(i)
+			var sprite = bullet.get_node("Sprite2D") 
+			sprite.texture = chosen_texture
+		current_bullet_hud_texture = chosen_texture
+	else:
+		return

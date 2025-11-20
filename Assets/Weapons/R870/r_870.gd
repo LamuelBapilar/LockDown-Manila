@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 		user_crossair.handle_recoil(current_recoil, accuracy, effective_range)
 	# handle ammo display 
 	if user_hud.has_method("handle_bullets"):
-		user_hud.handle_bullets(bullets, spare_bullets, cycle_status)
+		user_hud.handle_bullets(bullets, spare_bullets, cycle_status, "shell_png")
 	
 	if iscycled and isloaded:
 		cycle_status = " Cycled"

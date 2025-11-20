@@ -57,7 +57,7 @@ func _process(_delta: float) -> void:
 		user_crossair.handle_recoil(current_recoil, accuracy, effective_range)
 	# handle ammo display 
 	if user_hud.has_method("handle_bullets"):
-		user_hud.handle_bullets(bullets, spare_bullets, "")
+		user_hud.handle_bullets(bullets, spare_bullets, "", "bullet_png")
 	
 	rotation_degrees = wrap(rotation_degrees, 0, 360) # reads ang limits the degrees to 0 - 360 degress (prevents getting above degrees when you keep spinning)
 	

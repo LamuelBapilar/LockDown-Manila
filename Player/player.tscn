@@ -1,9 +1,10 @@
-[gd_scene load_steps=71 format=3 uid="uid://d3t63m1woco41"]
+[gd_scene load_steps=72 format=3 uid="uid://d3t63m1woco41"]
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
 [ext_resource type="Texture2D" uid="uid://c6mss4tw7qwej" path="res://Assets/Bloody Screen Effects/Blood_Blur_1.png" id="3_o28un"]
 [ext_resource type="Shader" uid="uid://bk0pv07djt3rk" path="res://Player/Player.gdshader" id="3_pylmc"]
+[ext_resource type="PackedScene" uid="uid://cubl7h2eeapb3" path="res://Screens/Pause_Menu/pause_menu.tscn" id="4_7emwf"]
 [ext_resource type="Texture2D" uid="uid://c20avxnq870nd" path="res://Assets/Characters/Player_Default_Idle.png" id="4_pbfsw"]
 [ext_resource type="Texture2D" uid="uid://bf1j1alicisvp" path="res://Assets/Characters/Player_Default_Moving.png" id="5_5tmop"]
 [ext_resource type="Script" uid="uid://cldrlqxamcfw5" path="res://camera_2d.gd" id="6_7ahtn"]
@@ -409,21 +410,34 @@ show_percentage = false
 
 [node name="FPS" type="Label" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 1213.0
-offset_top = 3.0
-offset_right = 1253.0
-offset_bottom = 26.0
+offset_left = 1212.0
+offset_top = 8.0
+offset_right = 1252.0
+offset_bottom = 31.0
 text = "FPS:"
 
 [node name="Ammo" type="Label" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 268.0
-offset_top = 9.0
-offset_right = 308.0
-offset_bottom = 32.0
+offset_left = 18.0
+offset_top = 38.0
+offset_right = 58.0
+offset_bottom = 61.0
 text = "0/0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AmmoCounter" type="GridContainer" parent="HUD/Control/Ammo"]
+layout_mode = 0
+offset_left = 253.0
+offset_top = -22.0
+offset_right = 691.0
+offset_bottom = 18.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 50
+
+[node name="Pause_Menu" parent="HUD/Control" instance=ExtResource("4_7emwf")]
+layout_mode = 1
 
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 z_index = -1

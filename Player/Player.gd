@@ -17,7 +17,7 @@ extends CharacterBody2D
 @onready var hud = $HUD
 @onready var fps = $HUD/Control/FPS
 @onready var hurteffect = $HUD/Control/HurtEffect
-#@onready var flashlight = $flashlight
+@onready var flashlight = $flashlight
 
 @export var isAlive = true
 @export var isMoving = false
@@ -92,25 +92,28 @@ func _physics_process(delta):
 func health_indicator():
 	var effect_visibility = 0.0
 	
-	if health < 20.0:
-		effect_visibility = 0.6
-		if not heart_sfx.playing:
-			heart_sfx.play()
-	else:
-		effect_visibility = 0.0
-		if heart_sfx.playing:
-			heart_sfx.stop()
-	
-	if stamina < 100.0 and !Input.is_action_pressed("ui_sprint"):
-		stamina += stamina_recovery
-	if health < 100.0:
-		health += health_recovery
-	hud.handle_stamina_health(stamina, health)
-	
-	if hurteffect.modulate.a > effect_visibility:
-		hurteffect.modulate.a -= 0.05
-	if hurteffect.modulate.a < effect_visibility:
-		hurteffect.modulate.a += 0.05
+	if isAlive:
+		if health < 20.0:
+			effect_visibility = 0.6
+			health_recovery = 0.03
+			if not heart_sfx.playing:
+				heart_sfx.play()
+		else:
+			effect_visibility = 0.0
+			health_recovery = 0.01
+			if heart_sfx.playing:
+				heart_sfx.stop()
+		
+		if stamina < 100.0 and !Input.is_action_pressed("ui_sprint"):
+			stamina += stamina_recovery
+		if health < 100.0:
+			health += health_recovery
+		hud.handle_stamina_health(stamina, health)
+		
+		if hurteffect.modulate.a > effect_visibility:
+			hurteffect.modulate.a -= 0.05
+		if hurteffect.modulate.a < effect_visibility:
+			hurteffect.modulate.a += 0.05
 
 
 func noise_generator(sound):

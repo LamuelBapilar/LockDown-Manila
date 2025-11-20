@@ -26,7 +26,7 @@ var recoil_shake: float = 15
 var recoil_shake_duration: float = 0.1
 var gun_noise: int = 350 # how loud the gun
 var mag_size: int = 30 
-var mags: int = 6 * mag_size # extra mags for gun
+var mags: int = 10 * mag_size # extra mags for gun
 var bullets: int = clamp(30, 0, mag_size) # current ammo in the mag
 var spare_bullets: int = clamp(mags , 0, mags) # gun spare bullets
 var damage: int = 25
@@ -55,9 +55,9 @@ func _process(_delta: float) -> void:
 	#handle crosshair display
 	if user_crossair.has_method("handle_recoil") and current_recoil > accuracy:
 		user_crossair.handle_recoil(current_recoil, accuracy, effective_range)
-	# handle ammo display 
+	# handle ammo Label 
 	if user_hud.has_method("handle_bullets"):
-		user_hud.handle_bullets(bullets, spare_bullets, "")
+		user_hud.handle_bullets(bullets, spare_bullets, "", "bullet_png")
 	 
 	rotation_degrees = wrap(rotation_degrees, 0, 360) # reads ang limits the degrees to 0 - 360 degress (prevents getting above degrees when you keep spinning)
 	
@@ -95,7 +95,7 @@ func gunfire() -> void:
 		casing_instance.global_position = ejector.global_position
 		casing_instance.rotation_degrees = ejector.rotation_degrees
 		
-		# Increase recoil per shot (pero cap sa max) and put send bullet penetration
+		# Increase recoil per shot (pero cap sa max)
 		var recoil_degrees = randf_range(-current_recoil, current_recoil)
 		var recoil_radians = deg_to_rad(recoil_degrees)
 		
