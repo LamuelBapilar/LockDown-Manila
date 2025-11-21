@@ -1,7 +1,20 @@
 extends Control
 
+var start_pos: Vector2
+var hidden_pos: Vector2
+
+@onready var blackscreen = $BlackScreen
+@onready var papersfx = $PanelContainer/PaperSFX
+@onready var writingsfx = $PanelContainer/WritingSFX
+
 func _ready() -> void:
+	start_pos = position
+	hidden_pos = start_pos + Vector2(0, 750) 
+	position = hidden_pos
+	
 	self.visible = false
+	blackscreen.visible = false
+	blackscreen.modulate.a = 0
 
 
 func _process(_delta: float) -> void:
@@ -10,28 +23,56 @@ func _process(_delta: float) -> void:
 
 func escape_button():
 	if Input.is_action_just_pressed("ui_pause"):
-		if get_tree().paused == true:
-			get_tree().paused = false
-			self.visible = false
-			Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+		if get_tree().paused:
+			close_menu()
 		else:
-			get_tree().paused = true
-			self.visible = true
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+			open_menu()
 
 
 func _on_resume_pressed() -> void:
-	get_tree().paused = false
-	self.visible = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	writingsfx.play()
+	close_menu()
 
 
 func _on_restart_pressed() -> void:
+	writingsfx.play()
 	get_tree().paused = false
-	get_tree().reload_current_scene()
-	self.visible = false
-	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+	blackscreen.visible = true
+	var tween = create_tween()
+	tween.tween_property(blackscreen, "modulate:a", 1.0, 1) # fade to black 0.5 sec
+	tween.finished.connect(func():
+		get_tree().reload_current_scene()
+	)
+
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	writingsfx.play()
+	blackscreen.visible = true
+	var tween = create_tween()
+	tween.tween_property(blackscreen, "modulate:a", 1.0, 1) # fade to black 0.5 sec
+	tween.finished.connect(func():
+		get_tree().quit() 
+	)
+
+
+func open_menu():
+	papersfx.play()
+	get_tree().paused = true
+	self.visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+	var tween = create_tween()
+	tween.tween_property(self, "position", start_pos, 0.5) # slide up
+
+
+func close_menu():
+	papersfx.play()
+	get_tree().paused = false
+	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
+
+	var tween = create_tween()
+	tween.tween_property(self, "position", hidden_pos, 0.5) 
+	tween.finished.connect(func():
+		self.visible = false
+	)

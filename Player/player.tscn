@@ -1,10 +1,11 @@
-[gd_scene load_steps=72 format=3 uid="uid://d3t63m1woco41"]
+[gd_scene load_steps=75 format=3 uid="uid://d3t63m1woco41"]
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
 [ext_resource type="Texture2D" uid="uid://c6mss4tw7qwej" path="res://Assets/Bloody Screen Effects/Blood_Blur_1.png" id="3_o28un"]
 [ext_resource type="Shader" uid="uid://bk0pv07djt3rk" path="res://Player/Player.gdshader" id="3_pylmc"]
 [ext_resource type="PackedScene" uid="uid://cubl7h2eeapb3" path="res://Screens/Pause_Menu/pause_menu.tscn" id="4_7emwf"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="4_hshwv"]
 [ext_resource type="Texture2D" uid="uid://c20avxnq870nd" path="res://Assets/Characters/Player_Default_Idle.png" id="4_pbfsw"]
 [ext_resource type="Texture2D" uid="uid://bf1j1alicisvp" path="res://Assets/Characters/Player_Default_Moving.png" id="5_5tmop"]
 [ext_resource type="Script" uid="uid://cldrlqxamcfw5" path="res://camera_2d.gd" id="6_7ahtn"]
@@ -18,7 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://dgq0nhffw3lor" path="res://Assets/Weapons/Crossair_Left.png" id="13_iruf7"]
 [ext_resource type="Texture2D" uid="uid://bt77hqwgbn170" path="res://Assets/Weapons/Crossair_Right.png" id="14_j5n4i"]
 [ext_resource type="AudioStream" uid="uid://1rtutf876p04" path="res://Assets/SFX/walking.wav" id="15_634y6"]
-[ext_resource type="FontFile" uid="uid://vhlqvbvkvx27" path="res://Assets/Font/SpaceMono-Regular.ttf" id="16_efrwb"]
 [ext_resource type="AudioStream" uid="uid://d1giilhag0hs0" path="res://Assets/SFX/crush.wav" id="17_hiqhm"]
 [ext_resource type="AudioStream" uid="uid://bdwtbrbskli85" path="res://Assets/SFX/HeartSFX.mp3" id="20_n471f"]
 
@@ -43,6 +43,8 @@ bg_color = Color(0.352941, 0.301961, 0.262745, 0.513726)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5tuhn"]
 bg_color = Color(0.363966, 0.590152, 0.719047, 1)
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_7emwf"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j4qnp"]
 shader = ExtResource("3_pylmc")
@@ -329,6 +331,16 @@ radius = 2.23607
 [sub_resource type="CircleShape2D" id="CircleShape2D_3dxm6"]
 radius = 58.0345
 
+[sub_resource type="Gradient" id="Gradient_5spou"]
+offsets = PackedFloat32Array(0.0133333, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7emwf"]
+gradient = SubResource("Gradient_5spou")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.861789, 0.158537)
+
 [node name="Player" type="CharacterBody2D"]
 light_mask = 2
 visibility_layer = 3
@@ -410,10 +422,12 @@ show_percentage = false
 
 [node name="FPS" type="Label" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 1212.0
-offset_top = 8.0
-offset_right = 1252.0
-offset_bottom = 31.0
+offset_left = 1199.0
+offset_top = 3.0
+offset_right = 1239.0
+offset_bottom = 26.0
+theme_override_fonts/font = ExtResource("4_hshwv")
+theme_override_font_sizes/font_size = 25
 text = "FPS:"
 
 [node name="Ammo" type="Label" parent="HUD/Control"]
@@ -422,6 +436,8 @@ offset_left = 18.0
 offset_top = 38.0
 offset_right = 58.0
 offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("4_hshwv")
+theme_override_font_sizes/font_size = 25
 text = "0/0"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -438,6 +454,40 @@ columns = 50
 
 [node name="Pause_Menu" parent="HUD/Control" instance=ExtResource("4_7emwf")]
 layout_mode = 1
+
+[node name="BlackScreen" type="TextureRect" parent="HUD/Control"]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_7emwf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="HUD/Control/BlackScreen"]
+
+[node name="Loading" type="Label" parent="HUD/Control/BlackScreen/CanvasLayer"]
+z_index = 99
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.5
+offset_top = -20.5
+offset_right = 112.5
+offset_bottom = 20.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_hshwv")
+theme_override_font_sizes/font_size = 40
+text = "LOADING....."
+horizontal_alignment = 1
 
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 z_index = -1
@@ -534,12 +584,12 @@ max_distance = 500.0
 
 [node name="Talk" type="RichTextLabel" parent="."]
 z_index = 10
-offset_left = -107.2
-offset_top = -35.6
-offset_right = 111.8
-offset_bottom = -17.6
-theme_override_fonts/normal_font = ExtResource("16_efrwb")
-theme_override_font_sizes/normal_font_size = 13
+offset_left = -106.0
+offset_top = -41.0
+offset_right = 113.0
+offset_bottom = -23.0
+theme_override_fonts/normal_font = ExtResource("4_hshwv")
+theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
 scroll_active = false
 horizontal_alignment = 1
@@ -554,6 +604,14 @@ max_distance = 500.0
 
 [node name="HeartSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_n471f")
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(-1, 8)
+scale = Vector2(1.36719, 0.765625)
+blend_mode = 2
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_7emwf")
+texture_scale = 9.0
 
 [connection signal="timeout" from="HUD/Control/HealthBar/DamageBar/DamageTimer" to="HUD" method="_on_damage_timer_timeout"]
 [connection signal="timeout" from="Gunshot/GunshotTimer" to="." method="_on_gunshot_timer_timeout"]

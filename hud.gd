@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+@onready var blackscreen = $Control/BlackScreen
+@onready var loadingscreen = $Control/BlackScreen/CanvasLayer/Loading
 @onready var damagetimer = $Control/HealthBar/DamageBar/DamageTimer
 @onready var damagebar = $Control/HealthBar/DamageBar
 @onready var healthbar = $Control/HealthBar
@@ -17,7 +19,11 @@ var current_stamina = 100.0
 var current_bullet_hud_texture = bullet_png
 
 func _ready() -> void:
+	blackscreen.visible = true
+	blackscreen.modulate.a = 2
+	screen_fade_in()
 	spawn_bullets_hud(200)
+
 
 func damage_HP(health):
 	current_HP = health
@@ -72,3 +78,15 @@ func update_bullet_hud_texture(texture):
 		current_bullet_hud_texture = chosen_texture
 	else:
 		return
+	
+
+
+func screen_fade_in():
+	var blackscreentween = create_tween()
+	var loadingcreentween = create_tween()
+	loadingcreentween.tween_property(loadingscreen, "modulate:a", 0, 1) 
+	blackscreentween.tween_property(blackscreen, "modulate:a", 0, 3) 
+	blackscreentween.finished.connect(func():
+		blackscreen.visible = false
+		loadingscreen.visible = false
+	)

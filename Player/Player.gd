@@ -17,7 +17,7 @@ extends CharacterBody2D
 @onready var hud = $HUD
 @onready var fps = $HUD/Control/FPS
 @onready var hurteffect = $HUD/Control/HurtEffect
-@onready var flashlight = $flashlight
+#@onready var flashlight = $flashlight
 
 @export var isAlive = true
 @export var isMoving = false
