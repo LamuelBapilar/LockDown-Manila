@@ -20,8 +20,8 @@ extends CharacterBody2D
 @onready var hit_sfx: AudioStreamPlayer2D = $HitSFX
 @onready var laugh_sfx: AudioStreamPlayer2D = $LaughSFX
 @onready var pop_sfx: AudioStreamPlayer2D = $PopSFX
-@onready var debug_indicator: RichTextLabel = $debug
-@onready var debug_indicator_timer: Timer = $debug/Timer
+#@onready var debug_indicator: RichTextLabel = $debug
+#@onready var debug_indicator_timer: Timer = $debug/Timer
 
 
 # Editable Data
@@ -142,13 +142,13 @@ func verify_dead():
 	else:
 		return
 
-func damage_dealt(hit_damage):
-	debug_indicator.clear()
-	debug_indicator.add_text(hit_damage)
-	debug_indicator_timer.start()
+#func damage_dealt(hit_damage):
+#	debug_indicator.clear()
+#	debug_indicator.add_text(hit_damage)
+#	debug_indicator_timer.start()
 
-func _on_timer_timeout() -> void:
-	debug_indicator.clear()
+#func _on_timer_timeout() -> void:
+#	debug_indicator.clear()
 
 func _on_despawn_timer_timeout() -> void:
 	queue_free()

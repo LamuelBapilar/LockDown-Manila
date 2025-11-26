@@ -128,11 +128,11 @@ func take_damage(damage_received):
 		isAlive = false
 		verify_dead()
 		walk_sfx.stop()
-		self.collision_mask = 0
-		pathfind.avoidance_layers = 0
-		pathfind.avoidance_mask = 0
+		set_deferred("collision_mask", 0)
+		pathfind.set_deferred("avoidance_layers", 0)
+		pathfind.set_deferred("avoidance_mask", 0)
 		hurtbox.set_deferred("monitorable", false)
-		hurtbox.collision_layer = 0
+		hurtbox.set_deferred("collision_layer", 0)
 		set_physics_process(false)
 		animation.visible = false
 		dead_sprite.visible = true
@@ -201,12 +201,13 @@ func _on_attack_timer_timeout() -> void:
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	path_update_interval = 0.5 * randf_range(1.0, 1.5) # seconds
 	animation_manager.visible = true
-	$HitBox/CollisionShape2D.disabled = false
-	$Collision.disabled = false
+	$HitBox/CollisionShape2D.set_deferred("disabled", false)
+	$Collision.set_deferred("disabled", false)
+
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	path_update_interval = 5.0 * randf_range(1.0, 1.5) # seconds
 	animation_manager.visible = false
-	$HitBox/CollisionShape2D.disabled = true
-	$Collision.disabled = true
+	$HitBox/CollisionShape2D.set_deferred("disabled", false)
+	$Collision.set_deferred("disabled", false)

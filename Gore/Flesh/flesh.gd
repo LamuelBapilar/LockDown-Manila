@@ -1,6 +1,6 @@
 extends RigidBody2D
 
-@export var speed: float = 200.0 * randf_range(1.0, 2.5)
+@export var speed: float = 400.0 * randf_range(1.0, 2.5)
 @export var collision_timeout: float = 0.5
 @export var lifetime: float = 15.0
 @export var deceleration: float = 8.0  
@@ -33,11 +33,11 @@ func _ready():
 	linear_velocity = eject_dir * speed
 
 	# disable collision with player for a short time
-	set_collision_mask_value(2, false)
+	set_collision_mask_value(5, false)
 	z_index = 8
 
 	await get_tree().create_timer(collision_timeout).timeout
-	set_collision_mask_value(2, true)
+	set_collision_mask_value(5, true)
 	z_index = 0
 
 	# auto delete after lifetime
