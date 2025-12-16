@@ -27,7 +27,7 @@ extends CharacterBody2D
 # Editable Data
 @export var health: float = 10.0
 @export var speed: float = 250
-@export var damage: float = 100
+@export var damage: float = 20
 @export var attack_distance: float = 35.0
 @export var explosion_force: float = 1500.0
 @export var explosion_radius: float = 200.0
@@ -156,6 +156,7 @@ func _on_despawn_timer_timeout() -> void:
 # Attacking Enemy Function
 func attack_target() -> void:
 	velocity = Vector2.ZERO
+	set_collision_layer_value(3, false)
 	canAttack = false
 	canMove = false
 	isAttacking = true
@@ -174,8 +175,8 @@ func attack_target() -> void:
 		if area.name == "HurtBox":
 			var enemy = area.get_parent()
 			if enemy != self and enemy.has_method("take_damage"):
-				if enemy.name == "Player":
-					enemy.take_damage(damage - 75.0)
+				if enemy.name != "Player":
+					enemy.take_damage(damage * 5)
 				else:
 					enemy.take_damage(damage)
 		if area.name == "PhysicsArea":

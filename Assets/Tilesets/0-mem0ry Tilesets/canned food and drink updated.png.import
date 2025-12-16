@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfhhye3u0pu0s"
-path="res://.godot/imported/32x32_Dystopia_DEMO.png-b474a52c66f960e2674f6244a2ddae1c.ctex"
+uid="uid://dwhavfupvp0dd"
+path="res://.godot/imported/canned food and drink updated.png-4821ebe18f41917229a66e5d3bb83997.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tilesets/32x32_Dystopia_DEMO.png"
-dest_files=["res://.godot/imported/32x32_Dystopia_DEMO.png-b474a52c66f960e2674f6244a2ddae1c.ctex"]
+source_file="res://Assets/Tilesets/0-mem0ry Tilesets/canned food and drink updated.png"
+dest_files=["res://.godot/imported/canned food and drink updated.png-4821ebe18f41917229a66e5d3bb83997.ctex"]
 
 [params]
 

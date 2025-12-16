@@ -298,7 +298,7 @@ position = Vector2(3, -5)
 shape = SubResource("CircleShape2D_0djii")
 
 [node name="AttackTimer" type="Timer" parent="HitBox"]
-wait_time = 2.0
+wait_time = 0.5
 one_shot = true
 
 [node name="Pathfinding" type="NavigationAgent2D" parent="."]
@@ -343,7 +343,7 @@ wait_time = 0.2
 wait_time = 15.0
 
 [node name="MoveTimer" type="Timer" parent="."]
-wait_time = 2.0
+wait_time = 0.5
 one_shot = true
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
