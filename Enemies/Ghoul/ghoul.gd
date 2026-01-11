@@ -28,6 +28,7 @@ extends CharacterBody2D
 @export var speed: float = 140
 @export var damage: float = 10
 @export var attack_distance: float = 25.0
+@export var kill_points: float = 20.0
 
 # Not Editable Data
 var canMove: bool = true
@@ -108,8 +109,11 @@ func _on_walk_sfx_finished() -> void:
 
 
 # Taking Damage Functions 
-func take_damage(damage_received):
+func take_damage(damage_received, point_received ,user):
 	health -= damage_received
+	
+	if user != null and user.has_method("handle_points"):
+		user.handle_points(point_received, "increase")
 	
 	if isAlive:
 		var blood = bloodsplatter.instantiate()
@@ -138,8 +142,12 @@ func take_damage(damage_received):
 		dead_sprite.visible = true
 		despawntimer.start()
 		
+		if user != null and user.has_method("handle_points"):
+			user.handle_points(kill_points, "increase")
+		
 		for i in range(3):
 			spawn_flesh()
+	
 
 
 func verify_dead():
@@ -175,7 +183,7 @@ func _on_despawn_timer_timeout() -> void:
 func attack_target() -> void:
 	velocity = Vector2.ZERO
 	if target.has_method("take_damage"):
-		target.take_damage(damage) 
+		target.take_damage(damage, 0, null) 
 		canAttack = false
 		canMove = false
 		isAttacking = true

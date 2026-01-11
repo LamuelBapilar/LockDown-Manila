@@ -104,7 +104,7 @@ func gunfire() -> void:
 		else:
 			current_recoil = clamp(current_recoil + recoil_increment, accuracy, max_recoil)
 		
-		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range)
+		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range, user)
 	
 		# Random gunshot pitch
 		var pitch = randf_range(1, 1.5)

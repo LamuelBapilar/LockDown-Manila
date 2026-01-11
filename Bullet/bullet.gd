@@ -4,6 +4,7 @@ extends Node2D
 @onready var bullet_timer = $BulletTimer
 @onready var hitbox = $Hitbox
 @onready var collision = $Hitbox/CollisionShape2D
+var character_origin = null
 var bullet_velocity = 1500
 var start_position: Vector2
 var distance_traveled := 0.0
@@ -12,6 +13,7 @@ var damage = 0
 var damage_reduced = false
 var damage_negated = false
 var penetration_chance = 0
+var points_gain = 0.0
 
 
 func  _ready() -> void:
@@ -23,10 +25,11 @@ func _physics_process(delta: float) -> void:
 	distance_traveled = start_position.distance_to(global_position)
 	damage_drop()
 
-func activate(position: Vector2, direction: float, dmg: int, pene: int, range: float):
+func activate(position: Vector2, direction: float, dmg: int, pene: int, range: float, user: CharacterBody2D):
 	global_position = position
 	rotation = direction
 	start_position = position
+	character_origin = user
 	damage = dmg
 	penetration_chance = pene
 	effective_range = range
@@ -37,6 +40,7 @@ func activate(position: Vector2, direction: float, dmg: int, pene: int, range: f
 	damage_reduced = false
 	damage_negated = false
 	distance_traveled = 0
+	points_gain = 5.0
 
 func deactivate():
 	visible = false
@@ -55,10 +59,12 @@ func _on_bullet_timer_timeout() -> void:
 
 func damage_drop() -> void:
 	if distance_traveled > effective_range and !damage_reduced:
-		damage = damage * 0.75 
+		damage = damage * 0.75
+		points_gain = 3.0
 		damage_reduced = true
 	elif distance_traveled > (effective_range + effective_range) and damage_reduced and !damage_negated:
 		damage = damage * 0.5 
+		points_gain = 1.0 
 		damage_negated = true
 
 
@@ -67,7 +73,7 @@ func _on_hitbox_area_entered(hurtbox: Area2D) -> void:
 	if hurtbox.name == "HurtBox":
 		var enemy = hurtbox.get_parent()
 		if enemy.has_method("take_damage"):
-			enemy.take_damage(damage) 
+			enemy.take_damage(damage, points_gain ,character_origin) 
 		
 		var penetration_generator = randi_range(0, 100)
 		

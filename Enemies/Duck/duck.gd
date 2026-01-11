@@ -31,6 +31,7 @@ extends CharacterBody2D
 @export var attack_distance: float = 35.0
 @export var explosion_force: float = 1500.0
 @export var explosion_radius: float = 200.0
+@export var kill_points: float = 10.0
 
 # Not Editable Data
 var canMove: bool = true
@@ -108,7 +109,7 @@ func _on_walk_sfx_finished() -> void:
 
 
 # Taking Damage Functions 
-func take_damage(damage_received):
+func take_damage(damage_received, point_received ,user):
 	health -= damage_received
 	
 	if isAlive:
@@ -120,6 +121,7 @@ func take_damage(damage_received):
 		var pitch = randf_range(2, 2.5)
 		hit_sfx.pitch_scale = pitch
 		hit_sfx.play()
+		 
 	
 	if health <= 0:
 		isAlive = false
@@ -133,6 +135,10 @@ func take_damage(damage_received):
 		set_physics_process(false)
 		animation.visible = false
 		despawntimer.start()
+		
+		if is_instance_valid(user) and user.has_method("handle_points"):
+			user.handle_points(kill_points, "increase")
+
 
 func verify_dead():
 	if !isAlive and !isDead:
@@ -176,9 +182,9 @@ func attack_target() -> void:
 			var enemy = area.get_parent()
 			if enemy != self and enemy.has_method("take_damage"):
 				if enemy.name != "Player":
-					enemy.take_damage(damage * 5)
+					enemy.take_damage(damage * 5, 0, null)
 				else:
-					enemy.take_damage(damage)
+					enemy.take_damage(damage, 0, null)
 		if area.name == "PhysicsArea":
 			var parent_body = area.get_parent()
 			var dir = (parent_body.global_position - global_position).normalized()
@@ -186,7 +192,7 @@ func attack_target() -> void:
 			var force = explosion_force * (1.0 - clamp(dist / explosion_radius, 0.0, 1.0))
 			parent_body.apply_impulse(dir * force)
 	hitboxrange.energy = 0
-	take_damage(damage)
+	take_damage(damage, 0, null)
 
 
 
@@ -194,7 +200,7 @@ func _on_hit_box_area_entered(detected_hurtbox: Area2D) -> void:
 	if detected_hurtbox.name == "HurtBox" and isAlive and canAttack:
 		target = detected_hurtbox.get_parent()
 		if target != self and isexploding:
-			target.take_damage(damage)
+			target.take_damage(damage, 0, null)
 
 
 func _on_hit_box_area_exited(detected_hurtbox: Area2D) -> void:

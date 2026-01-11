@@ -35,7 +35,7 @@ var pellets = 8 # how many pellets inside a bullet
 var damage: int = 25 # initial damage
 var range_to_meter = 10
 var effective_range = 20 * range_to_meter # effective range of the gun in game meters (this will multiplied by 10 for game adjustment)
-var penetration: int = 100 # penetration chance for the example is 10 or 10%
+var penetration: int = 70 # penetration chance for the example is 10 or 10%
 var accuracy: float = 5.0  # default accuracy penalty
 var current_recoil: float = 0 # current accuracy penaltyWW
 var max_recoil: float = 100.0 # max accuracy penalty
@@ -113,6 +113,8 @@ func gunfire() -> void:
 			bullet_instance.damage = damage
 			bullet_instance.start_position = barrel.global_position
 			bullet_instance.effective_range = effective_range
+			bullet_instance.character_origin = user
+			bullet_instance.points_gain = 5.0
 			
 			var recoil_degrees = randf_range(-current_recoil, current_recoil)
 			var recoil_radians = deg_to_rad(recoil_degrees)

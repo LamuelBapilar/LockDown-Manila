@@ -16,6 +16,7 @@ extends CharacterBody2D
 @onready var animation_player_shader = player.material
 @onready var hud = $HUD
 @onready var fps = $HUD/Control/FPS
+@onready var points = $HUD/Control/Points
 @onready var hurteffect = $HUD/Control/HurtEffect
 #@onready var flashlight = $flashlight
 
@@ -28,6 +29,7 @@ extends CharacterBody2D
 @export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
 @export var runspeed := 200
+@export var current_points := 500
 @export var fps_limit := 80
 var decibels: int = 0
 var gunshot_decibels: int = 0
@@ -44,6 +46,7 @@ func _ready():
 func _physics_process(delta):
 	
 	fps.text = "FPS:" + str(Engine.get_frames_per_second())
+	points.text = str(current_points)
 	
 	var input_vector = Vector2(
 		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
@@ -88,6 +91,15 @@ func _physics_process(delta):
 	health_indicator()
 	move_and_slide()
 	noise_generator(decibels)
+
+func handle_points(received, operation):
+	if operation == "increase":
+		current_points += received
+	if operation == "decrease":
+		if received <= current_points:
+			current_points -= received
+		else:
+			print("Not Enough Points")
 
 func health_indicator():
 	var effect_visibility = 0.0
@@ -161,7 +173,7 @@ func _on_talk_timer_timeout() -> void:
 	talk.clear()
 
 
-func take_damage(damage):
+func take_damage(damage, points, origin):
 	health -= damage
 	hud.damage_HP(health)
 

@@ -422,13 +422,24 @@ show_percentage = false
 
 [node name="FPS" type="Label" parent="HUD/Control"]
 layout_mode = 0
-offset_left = 1199.0
-offset_top = 3.0
-offset_right = 1239.0
-offset_bottom = 26.0
+offset_left = 25.0
+offset_top = 684.0
+offset_right = 65.0
+offset_bottom = 707.0
 theme_override_fonts/font = ExtResource("4_hshwv")
 theme_override_font_sizes/font_size = 25
 text = "FPS:"
+
+[node name="Points" type="Label" parent="HUD/Control"]
+offset_left = 1050.0
+offset_top = 631.0
+offset_right = 1260.0
+offset_bottom = 711.0
+theme_override_fonts/font = ExtResource("4_hshwv")
+theme_override_font_sizes/font_size = 100
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Ammo" type="Label" parent="HUD/Control"]
 layout_mode = 0
@@ -453,9 +464,11 @@ theme_override_constants/v_separation = 8
 columns = 50
 
 [node name="Pause_Menu" parent="HUD/Control" instance=ExtResource("4_7emwf")]
+visible = false
 layout_mode = 1
 
 [node name="BlackScreen" type="TextureRect" parent="HUD/Control"]
+visible = false
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 1
@@ -467,8 +480,10 @@ grow_vertical = 2
 texture = SubResource("CanvasTexture_7emwf")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="HUD/Control/BlackScreen"]
+visible = false
 
 [node name="Loading" type="Label" parent="HUD/Control/BlackScreen/CanvasLayer"]
+visible = false
 z_index = 99
 anchors_preset = 8
 anchor_left = 0.5
