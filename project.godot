@@ -124,6 +124,7 @@ ui_pause={
 2d_physics/layer_4="Projectile"
 2d_physics/layer_5="Casing"
 2d_physics/layer_6="Wall"
+2d_physics/layer_7="Invisible wall"
 
 [navigation]
 

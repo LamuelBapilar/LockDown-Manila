@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bnmpipr57ujfp"]
+[gd_scene load_steps=5 format=3 uid="uid://bnmpipr57ujfp"]
 
 [ext_resource type="Texture2D" uid="uid://bxhrl1am2r32m" path="res://Assets/Weapons/Python/Revolver_Python_Outline.png" id="1_8gahn"]
 [ext_resource type="Script" uid="uid://cg62o6kybl3n6" path="res://Weapon_Spawn/Python/python_spawn.gd" id="2_4ac86"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="3_4ac86"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tc4o8"]
 radius = 729.831
@@ -24,7 +25,8 @@ offset_left = -671.429
 offset_top = -371.429
 offset_right = 674.571
 offset_bottom = 41.5714
-theme_override_font_sizes/font_size = 120
+theme_override_fonts/font = ExtResource("3_4ac86")
+theme_override_font_sizes/font_size = 160
 text = "[E] 500 Buy Python
 "
 horizontal_alignment = 1

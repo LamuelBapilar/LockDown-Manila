@@ -20,6 +20,8 @@ func _process(_delta: float) -> void:
 				if buyer.current_points >= price:
 					buyer.handle_points(price, "decrease")
 					equip.buy_gun(MP5)
+				else:
+					return
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
@@ -27,6 +29,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		label.visible = true
 		isActive = true
 		buyer = body
+		
+		if buyer.current_points < price:
+			label.text = "Need " + str(price) + " to Buy"
+		else:
+			label.text = "[E] " + str(price) + " Buy MP5"
 
 
 func _on_area_2d_body_exited(body: Node2D) -> void:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=3 uid="uid://d3t63m1woco41"]
+[gd_scene load_steps=76 format=3 uid="uid://d3t63m1woco41"]
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
@@ -21,6 +21,7 @@
 [ext_resource type="AudioStream" uid="uid://1rtutf876p04" path="res://Assets/SFX/walking.wav" id="15_634y6"]
 [ext_resource type="AudioStream" uid="uid://d1giilhag0hs0" path="res://Assets/SFX/crush.wav" id="17_hiqhm"]
 [ext_resource type="AudioStream" uid="uid://bdwtbrbskli85" path="res://Assets/SFX/HeartSFX.mp3" id="20_n471f"]
+[ext_resource type="AudioStream" uid="uid://n2iqh4x8evql" path="res://Assets/SFX/buysfx.mp3" id="22_hshwv"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j4qnp"]
 
@@ -346,7 +347,7 @@ light_mask = 2
 visibility_layer = 3
 z_index = 4
 collision_layer = 2
-collision_mask = 33
+collision_mask = 97
 script = ExtResource("1_op7ga")
 
 [node name="HUD" type="CanvasLayer" parent="."]
@@ -431,6 +432,7 @@ theme_override_font_sizes/font_size = 25
 text = "FPS:"
 
 [node name="Points" type="Label" parent="HUD/Control"]
+layout_mode = 0
 offset_left = 1050.0
 offset_top = 631.0
 offset_right = 1260.0
@@ -464,11 +466,9 @@ theme_override_constants/v_separation = 8
 columns = 50
 
 [node name="Pause_Menu" parent="HUD/Control" instance=ExtResource("4_7emwf")]
-visible = false
 layout_mode = 1
 
 [node name="BlackScreen" type="TextureRect" parent="HUD/Control"]
-visible = false
 modulate = Color(0, 0, 0, 1)
 self_modulate = Color(0, 0, 0, 1)
 layout_mode = 1
@@ -480,10 +480,8 @@ grow_vertical = 2
 texture = SubResource("CanvasTexture_7emwf")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="HUD/Control/BlackScreen"]
-visible = false
 
 [node name="Loading" type="Label" parent="HUD/Control/BlackScreen/CanvasLayer"]
-visible = false
 z_index = 99
 anchors_preset = 8
 anchor_left = 0.5
@@ -619,6 +617,9 @@ max_distance = 500.0
 
 [node name="HeartSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("20_n471f")
+
+[node name="BuySFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("22_hshwv")
 
 [node name="Light" type="PointLight2D" parent="."]
 visible = false

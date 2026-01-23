@@ -1,0 +1,148 @@
+[gd_scene load_steps=16 format=3 uid="uid://dfvyqtjioy0yy"]
+
+[ext_resource type="Script" uid="uid://bmyw1tllk76uj" path="res://Assets/Turret/Turret Gun/turret_gun.gd" id="1_pubj8"]
+[ext_resource type="Texture2D" uid="uid://rux1fdyl2v2f" path="res://Assets/Turret/Turret Gun/Turret_Gun.png" id="1_waa3l"]
+[ext_resource type="Texture2D" uid="uid://dtnhul80sh7wx" path="res://Assets/Turret/Turret Gun/Turret_Stand.png" id="2_bb6ly"]
+[ext_resource type="AudioStream" uid="uid://ro42crv2epgo" path="res://Assets/SFX/shotgun.wav" id="4_ns32t"]
+[ext_resource type="Texture2D" uid="uid://ccsuftyu2b31g" path="res://Assets/Weapons/muzzle (3).png" id="4_oujp5"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="6_ns32t"]
+
+[sub_resource type="Gradient" id="Gradient_icfuh"]
+offsets = PackedFloat32Array(0, 0.859649)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bb6ly"]
+gradient = SubResource("Gradient_icfuh")
+fill = 1
+fill_from = Vector2(0.518519, 0.490741)
+fill_to = Vector2(0.87037, 0.108025)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a21m"]
+atlas = ExtResource("4_oujp5")
+region = Rect2(0, 799, 1015, 799)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnkxs"]
+atlas = ExtResource("4_oujp5")
+region = Rect2(0, 0, 1015, 799)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ns32t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a21m")
+}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnkxs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a21m")
+}],
+"loop": false,
+"name": &"muzzle",
+"speed": 30.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ns32t"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oujp5"]
+radius = 407.011
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oujp5"]
+size = Vector2(39, 27)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ns32t"]
+radius = 124.036
+
+[node name="Turret Gun" type="StaticBody2D"]
+collision_layer = 64
+collision_mask = 6
+
+[node name="Stand" type="Sprite2D" parent="."]
+position = Vector2(0, 6.5)
+scale = Vector2(1, 0.796875)
+texture = ExtResource("2_bb6ly")
+
+[node name="Turret" type="Sprite2D" parent="."]
+z_index = 11
+position = Vector2(0, -5)
+texture = ExtResource("1_waa3l")
+offset = Vector2(13, 2)
+script = ExtResource("1_pubj8")
+
+[node name="Barrel" type="Marker2D" parent="Turret"]
+position = Vector2(32, -1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Turret/Barrel"]
+position = Vector2(35.3333, -0.33333)
+scale = Vector2(5, 5)
+color = Color(0.632911, 0.624039, 0.240778, 1)
+energy = 2.0
+shadow_item_cull_mask = 3
+texture = SubResource("GradientTexture2D_bb6ly")
+
+[node name="FlashTimer" type="Timer" parent="Turret/Barrel/PointLight2D"]
+wait_time = 0.05
+one_shot = true
+
+[node name="RPM" type="Timer" parent="Turret"]
+process_callback = 0
+wait_time = 0.1
+
+[node name="Ejector" type="Marker2D" parent="Turret"]
+position = Vector2(0, -3)
+
+[node name="GunshotSFX" type="AudioStreamPlayer2D" parent="Turret"]
+stream = ExtResource("4_ns32t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Turret"]
+position = Vector2(60, -1)
+scale = Vector2(0.03, 0.03)
+sprite_frames = SubResource("SpriteFrames_ns32t")
+animation = &"idle"
+
+[node name="ShapeCast2D" type="ShapeCast2D" parent="Turret"]
+shape = SubResource("RectangleShape2D_ns32t")
+target_position = Vector2(403, 1)
+collision_mask = 36
+
+[node name="Range" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range"]
+shape = SubResource("CircleShape2D_oujp5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, 15.5)
+shape = SubResource("RectangleShape2D_oujp5")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -75.0
+offset_top = 30.0
+offset_right = 75.0
+offset_bottom = 53.0
+theme_override_fonts/font = ExtResource("6_ns32t")
+theme_override_font_sizes/font_size = 16
+text = "[E] 600 To Activate"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 10
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_ns32t")
+
+[connection signal="timeout" from="Turret/Barrel/PointLight2D/FlashTimer" to="Turret" method="_on_flash_timer_timeout"]
+[connection signal="timeout" from="Turret/RPM" to="Turret" method="_on_rpm_timeout"]
+[connection signal="body_entered" from="Range" to="Turret" method="_on_range_body_entered"]
+[connection signal="body_exited" from="Range" to="Turret" method="_on_range_body_exited"]
+[connection signal="body_entered" from="Area2D" to="Turret" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="Turret" method="_on_area_2d_body_exited"]

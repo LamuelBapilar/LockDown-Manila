@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var talk_timer = $Talk/TalkTimer
 @onready var walk_sfx = $WalkingSFX
 @onready var hit_sfx = $HitSFX
+@onready var buy_sfx = $BuySFX
 @onready var heart_sfx = $HeartSFX
 @onready var hurtbox = $HurtBox
 @onready var bloodsplatter = preload("res://Blood/blood_splatter.tscn")
@@ -33,6 +34,7 @@ extends CharacterBody2D
 @export var fps_limit := 80
 var decibels: int = 0
 var gunshot_decibels: int = 0
+var isDead = false
 
 
 func _ready():
@@ -98,6 +100,7 @@ func handle_points(received, operation):
 	if operation == "decrease":
 		if received <= current_points:
 			current_points -= received
+			buy_sfx.play()
 		else:
 			print("Not Enough Points")
 

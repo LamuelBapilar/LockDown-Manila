@@ -37,6 +37,7 @@ var isDead = false
 var canAttack: bool = true
 var isAttacking: bool = false
 var target: Node = null
+var attacker: Node = null
 var damage_taken: int = 0
 var path_update_interval: float = 0.5 * randf_range(1.0, 1.5) # seconds
 var path_update_timer: float = 0.0
@@ -111,6 +112,7 @@ func _on_walk_sfx_finished() -> void:
 # Taking Damage Functions 
 func take_damage(damage_received, point_received ,user):
 	health -= damage_received
+	attacker = user
 	
 	if user != null and user.has_method("handle_points"):
 		user.handle_points(point_received, "increase")
@@ -142,8 +144,6 @@ func take_damage(damage_received, point_received ,user):
 		dead_sprite.visible = true
 		despawntimer.start()
 		
-		if user != null and user.has_method("handle_points"):
-			user.handle_points(kill_points, "increase")
 		
 		for i in range(3):
 			spawn_flesh()
@@ -155,6 +155,9 @@ func verify_dead():
 		Map.alive_ghouls -= 1
 		isDead = true
 		print("counted")
+		if attacker != null and attacker.has_method("handle_points"):
+			attacker.handle_points(kill_points, "increase")
+			print("gain points: " + str(kill_points))
 	else:
 		return
 

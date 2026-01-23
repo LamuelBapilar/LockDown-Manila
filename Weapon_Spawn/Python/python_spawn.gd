@@ -27,7 +27,11 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		label.visible = true
 		isActive = true
 		buyer = body
-
+		
+		if buyer.current_points < price:
+			label.text = "Need " + str(price) + " to Buy"
+		else:
+			label.text = "[E] " + str(price) + " Buy Python"
 
 func _on_area_2d_body_exited(body: Node2D) -> void:
 	if body.name == "Player":
