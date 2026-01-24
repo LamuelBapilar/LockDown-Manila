@@ -1,0 +1,63 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyd2lifse5edr"]
+
+[ext_resource type="Script" uid="uid://brh717x03jlec" path="res://Interactibles/gates.gd" id="1_4ojfa"]
+[ext_resource type="Texture2D" uid="uid://bvj1kjth2u3vs" path="res://Assets/Tilesets/0-mem0ry Tilesets/post apoc toxic wasteland set updated.png" id="1_r7byr"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="2_v374j"]
+[ext_resource type="AudioStream" uid="uid://bhyvwo8lc42sa" path="res://Assets/SFX/gatesfx.mp3" id="4_e6n2s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r7byr"]
+size = Vector2(91, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ojfa"]
+size = Vector2(266, 138)
+
+[node name="StaticBody2D" type="Node2D"]
+script = ExtResource("1_4ojfa")
+
+[node name="LeftGate" type="StaticBody2D" parent="."]
+position = Vector2(-47, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="LeftGate"]
+texture = ExtResource("1_r7byr")
+region_enabled = true
+region_rect = Rect2(322.586, 160.834, 92.4533, 62.3423)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftGate"]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_r7byr")
+
+[node name="RightGate" type="StaticBody2D" parent="."]
+position = Vector2(47, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="RightGate"]
+texture = ExtResource("1_r7byr")
+region_enabled = true
+region_rect = Rect2(322.817, 33.2751, 92.2068, 62.8372)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightGate"]
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_r7byr")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 11)
+shape = SubResource("RectangleShape2D_4ojfa")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -49.0
+offset_top = 38.0
+offset_right = 53.0
+offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("2_v374j")
+text = "[E] 3000 to Open "
+
+[node name="GateSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_e6n2s")
+volume_db = -5.0
+max_distance = 500.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

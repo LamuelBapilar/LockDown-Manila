@@ -1,10 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://dfvyqtjioy0yy"]
+[gd_scene load_steps=17 format=3 uid="uid://dfvyqtjioy0yy"]
 
 [ext_resource type="Script" uid="uid://bmyw1tllk76uj" path="res://Assets/Turret/Turret Gun/turret_gun.gd" id="1_pubj8"]
 [ext_resource type="Texture2D" uid="uid://rux1fdyl2v2f" path="res://Assets/Turret/Turret Gun/Turret_Gun.png" id="1_waa3l"]
 [ext_resource type="Texture2D" uid="uid://dtnhul80sh7wx" path="res://Assets/Turret/Turret Gun/Turret_Stand.png" id="2_bb6ly"]
 [ext_resource type="AudioStream" uid="uid://ro42crv2epgo" path="res://Assets/SFX/shotgun.wav" id="4_ns32t"]
 [ext_resource type="Texture2D" uid="uid://ccsuftyu2b31g" path="res://Assets/Weapons/muzzle (3).png" id="4_oujp5"]
+[ext_resource type="AudioStream" uid="uid://bwwlmjrmyynt0" path="res://Assets/SFX/rotating_machineSFX.wav" id="5_42cxg"]
 [ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="6_ns32t"]
 
 [sub_resource type="Gradient" id="Gradient_icfuh"]
@@ -98,6 +99,12 @@ position = Vector2(0, -3)
 
 [node name="GunshotSFX" type="AudioStreamPlayer2D" parent="Turret"]
 stream = ExtResource("4_ns32t")
+
+[node name="RotationSFX" type="AudioStreamPlayer2D" parent="Turret"]
+position = Vector2(0, 5)
+stream = ExtResource("5_42cxg")
+volume_db = -5.0
+max_distance = 500.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Turret"]
 position = Vector2(60, -1)

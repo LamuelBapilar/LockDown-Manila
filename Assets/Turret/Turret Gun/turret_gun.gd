@@ -11,7 +11,7 @@ extends Node2D
 @onready var barrel = $Barrel
 @onready var ejector = $Ejector
 @onready var gunshot = $GunshotSFX
-@onready var range = $GunshotSFX
+@onready var rotationsfx = $RotationSFX
 @onready var lineofsight = $ShapeCast2D
 @onready var label = $"../Label"
 
@@ -38,6 +38,8 @@ var running_max_recoil: float = 16.0 # max accuracy penalty while running
 var recoil_increment: float = 1.5 # additional accuracy penalty per shot
 var running_recoil_increment: float = 2.5 # additional accuracy penalty per shot while running
 var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
+var turret_rotation_speed := 7.0
+var turret_rotation_threshold := 0.01
 
 var targets_array = []
 var target = null
@@ -45,20 +47,13 @@ var clearshot = false
 var price: int = 500
 var isActive: bool = false
 var buyer: CharacterBody2D = null
+var last_buyer: CharacterBody2D = null
 
 func _ready() -> void:
 	randomize()
 	muzzleflash.energy = 0
 	muzzle.play("idle")
 	label.text = ""
-
-func _draw():
-	if target != null and is_instance_valid(target):
-		# Draw a line from barrel to the target
-		var start = barrel.global_position
-		var end = target.global_position
-		draw_line(start, end, Color.RED, 2)
-
 
 func _process(_delta: float) -> void:
 	target = get_nearest_target()
@@ -97,7 +92,7 @@ func gunfire() -> void:
 		var recoil_degrees = randf_range(-current_recoil, current_recoil)
 		var recoil_radians = deg_to_rad(recoil_degrees)
 		
-		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range, null)
+		bullet_instance.activate(barrel.global_position, rotation + recoil_radians, damage, penetration, effective_range, last_buyer)
 	
 		# Random gunshot pitch
 		var pitch = randf_range(1, 1.5)
@@ -120,7 +115,19 @@ func gunfire() -> void:
 
 func aim():
 	if target != null and is_instance_valid(target) and isloaded:
-		look_at(target.global_position)
+		var target_dir = (target.global_position - global_position).angle()
+		
+		var prev_rotation = rotation
+		rotation = lerp_angle(rotation, target_dir, turret_rotation_speed * get_process_delta_time())
+		
+		var is_rotating = abs(angle_difference(prev_rotation, rotation)) > turret_rotation_threshold
+		
+		if is_rotating:
+			if not rotationsfx.playing:
+				rotationsfx.play()
+		else:
+			rotationsfx.stop()
+		
 		if target.isDead == true:
 			target = null
 
@@ -173,6 +180,7 @@ func buy ():
 					buyer.handle_points(price, "decrease")
 					bullets = 300
 					isloaded = true
+					last_buyer = buyer
 				else:
 					return
 
