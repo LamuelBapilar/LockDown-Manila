@@ -4,9 +4,11 @@ extends Node2D
 @onready var leftgate = $LeftGate
 @onready var rightgate = $RightGate
 @onready var gatesfx = $GateSFX
+@onready var navregion = $navigation
+
 
 var user_array = []
-var price: int = 100
+var price: int = 3000
 var speed = 3.0
 var isActive: bool = false
 var isBought: bool = false
@@ -15,6 +17,7 @@ var buyer: CharacterBody2D = null
 
 func _ready() -> void:
 	label.visible =  false
+	navregion.enabled = false
 
 func _process(delta: float) -> void:
 	open_close()
@@ -22,11 +25,13 @@ func _process(delta: float) -> void:
 
 func buy ():
 	if isActive:
-		if Input.is_action_just_pressed("ui_interact"):
+		if Input.is_action_just_pressed("ui_interact") and !isBought:
 			if buyer != null and buyer.has_method("handle_points"):
 				if buyer.current_points >= price:
 					buyer.handle_points(price, "decrease")
+					navregion.enabled = true
 					isBought = true
+					
 				else:
 					return
 

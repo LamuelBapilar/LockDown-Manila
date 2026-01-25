@@ -6,7 +6,6 @@ extends Node2D
 @onready var muzzle = $AnimatedSprite2D
 @onready var muzzleflash = $Barrel/PointLight2D
 @onready var muzzleflashtimer = $Barrel/PointLight2D/FlashTimer
-@onready var turret = $Turret
 @onready var firerate = $RPM
 @onready var barrel = $Barrel
 @onready var ejector = $Ejector
@@ -44,7 +43,7 @@ var turret_rotation_threshold := 0.01
 var targets_array = []
 var target = null
 var clearshot = false
-var price: int = 500
+var price: int = 1000
 var isActive: bool = false
 var buyer: CharacterBody2D = null
 var last_buyer: CharacterBody2D = null
