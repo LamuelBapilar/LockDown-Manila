@@ -14,12 +14,15 @@ var current_recoil = 0.0
 var current_range_distance = 0.0
 
 var MP5: PackedScene = preload("res://Assets/Weapons/MP5/mp_5.tscn")
+var AK47: PackedScene = preload("res://Assets/Weapons/AK47/ak_47.tscn")
+var M4A1: PackedScene = preload("res://Assets/Weapons/M4A1/m_4a_1.tscn")
 var G17: PackedScene = preload("res://Assets/Weapons/G17/g_17.tscn")
 var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
 var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
+
 # Resource preload types
-var primary: PackedScene = G17
+var primary: PackedScene = M4A1
 var secondary: PackedScene = G17
 
 # Instances

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var player = $Animation
+@onready var camera = $Camera2D
 @onready var noise_radius = $Noise/Visual
 @onready var noise_shape = $Noise/Radius.shape
 @onready var gunshot_radius = $Gunshot/Visual
@@ -30,11 +31,13 @@ extends CharacterBody2D
 @export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
 @export var runspeed := 200
-@export var current_points := 500
+@export var current_points := 5000
+@export var zoom_dripcheck := 5.0
 @export var fps_limit := 80
 var decibels: int = 0
 var gunshot_decibels: int = 0
 var isDead = false
+var canRun = true
 
 
 func _ready():
@@ -55,11 +58,13 @@ func _physics_process(delta):
 		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
 	)
 	
+	if Input.is_action_pressed("ui_dripcheck") and !Input.is_action_pressed("ui_aim"):
+		aim(zoom_dripcheck)
 	
 	if input_vector.length() > 0:
 		input_vector = input_vector.normalized()
 	
-		if Input.is_action_pressed("ui_sprint") and stamina > 0.0:
+		if Input.is_action_pressed("ui_sprint") and stamina > 0.0 and canRun:
 			velocity = input_vector * runspeed
 			stamina -= running_stamina_reduction
 			hud.handle_stamina_health(stamina, health)
@@ -119,7 +124,7 @@ func health_indicator():
 			if heart_sfx.playing:
 				heart_sfx.stop()
 		
-		if stamina < 100.0 and !Input.is_action_pressed("ui_sprint"):
+		if stamina < 100.0 and !Input.is_action_pressed("ui_sprint") or stamina < 100.0 and !canRun:
 			stamina += stamina_recovery
 		if health < 100.0:
 			health += health_recovery
@@ -155,7 +160,7 @@ func _on_walking_sfx_finished() -> void:
 	
 	if isMoving:
 		
-		if Input.is_action_pressed("ui_sprint") and stamina > 0.0:
+		if Input.is_action_pressed("ui_sprint") and stamina > 0.0 and canRun:
 			pitch = randf_range(2, 2.2)
 		else:
 			pitch = randf_range(0.9, 1.1)
@@ -209,3 +214,6 @@ func _on_heart_sfx_finished() -> void:
 	var pitch = randf_range(0.9, 1.2)
 	heart_sfx.pitch_scale = pitch
 	heart_sfx.play()
+
+func aim(aimRange):
+	camera.user_range = aimRange

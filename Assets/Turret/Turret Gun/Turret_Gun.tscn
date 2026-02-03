@@ -8,12 +8,12 @@
 [ext_resource type="AudioStream" uid="uid://bwwlmjrmyynt0" path="res://Assets/SFX/rotating_machineSFX.wav" id="5_42cxg"]
 [ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="6_ns32t"]
 
-[sub_resource type="Gradient" id="Gradient_icfuh"]
+[sub_resource type="Gradient" id="Gradient_42cxg"]
 offsets = PackedFloat32Array(0, 0.859649)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_bb6ly"]
-gradient = SubResource("Gradient_icfuh")
+gradient = SubResource("Gradient_42cxg")
 fill = 1
 fill_from = Vector2(0.518519, 0.490741)
 fill_to = Vector2(0.87037, 0.108025)

@@ -24,7 +24,7 @@ var gun_size: float = 0.6
 var can_fire: bool = true
 var isloaded: bool = true
 var iscycled: bool = true
-var recoil_shake: float = 60
+var recoil_shake: float = 45
 var recoil_shake_duration: float = 0.2
 var gun_noise: int = 700 # how loud the gun
 var mag_size: int = 8 # gun capcaity
@@ -44,6 +44,7 @@ var recoil_increment: float = 1 # additional accuracy penalty per shot
 var running_recoil_increment: float = 1.5 # additional accuracy penalty per shot while running
 var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
 var cycle_status
+var aim_range = 1.42
 
 func _ready() -> void:
 	muzzle.play("idle")
@@ -54,6 +55,18 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	
 	look_at(get_global_mouse_position()) # point weapon where the mouse cursor is 
+	
+	if user.has_method("aim"):
+		if Input.is_action_pressed("ui_aim"):
+			recoil_increment = 0.5
+			recoil_shake = 30
+			user.aim(aim_range)
+			user.canRun = false
+		else:
+			recoil_increment = 1
+			recoil_shake = 45
+			user.aim(1.5)
+			user.canRun = true
 	
 	#handle crosshair display
 	if user_crossair.has_method("handle_recoil") and current_recoil > accuracy:

@@ -13,7 +13,7 @@
 [ext_resource type="Script" uid="uid://ph1j81fbpbgu" path="res://weapon.gd" id="8_dx0e4"]
 [ext_resource type="AudioStream" uid="uid://cq808aaxercib" path="res://Assets/SFX/smg_reload.wav" id="9_jm5j8"]
 [ext_resource type="Texture2D" uid="uid://wtcmamxxmkgi" path="res://Assets/Weapons/Crossair_Pointer_Active.png" id="10_7hik5"]
-[ext_resource type="AudioStream" uid="uid://cb2ijn38d0ruj" path="res://Assets/SFX/purchase.mp3" id="10_b1ygp"]
+[ext_resource type="AudioStream" uid="uid://dyc0cyx1sdu45" path="res://Assets/SFX/purchase.mp3" id="10_b1ygp"]
 [ext_resource type="Texture2D" uid="uid://834q5f77orab" path="res://Assets/Weapons/Crossair_Up.png" id="11_qtqh7"]
 [ext_resource type="Texture2D" uid="uid://bqp78qgwkhg5" path="res://Assets/Weapons/Crossair_Down.png" id="12_2wuci"]
 [ext_resource type="Texture2D" uid="uid://dgq0nhffw3lor" path="res://Assets/Weapons/Crossair_Left.png" id="13_iruf7"]

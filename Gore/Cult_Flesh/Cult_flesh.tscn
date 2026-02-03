@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3 uid="uid://3xyi882xvc6m"]
+
+[ext_resource type="Script" uid="uid://b2s7erjglghjp" path="res://Gore/Cult_Flesh/cult_flesh.gd" id="1_tntqt"]
+[ext_resource type="Texture2D" uid="uid://e5cvbkt4dsgo" path="res://Assets/Characters/Cultist/Cultist_Flesh_#1.png" id="2_f0go4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tntqt"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f0go4"]
+size = Vector2(18, 18)
+
+[sub_resource type="Gradient" id="Gradient_icfuh"]
+offsets = PackedFloat32Array(0, 0.859649)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tntqt"]
+gradient = SubResource("Gradient_icfuh")
+fill = 1
+fill_from = Vector2(0.518519, 0.490741)
+fill_to = Vector2(0.87037, 0.108025)
+
+[node name="Cult_Flesh" type="RigidBody2D"]
+collision_layer = 16
+collision_mask = 55
+mass = 5.0
+gravity_scale = 0.0
+script = ExtResource("1_tntqt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+scale = Vector2(0.183789, 0.170117)
+texture = ExtResource("2_f0go4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tntqt")
+
+[node name="PhysicsArea" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PhysicsArea"]
+shape = SubResource("RectangleShape2D_f0go4")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(0.40625, 0.390625)
+color = Color(0.278431, 0.231373, 0.470588, 1)
+energy = 2.0
+shadow_item_cull_mask = 3
+texture = SubResource("GradientTexture2D_tntqt")

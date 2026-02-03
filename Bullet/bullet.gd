@@ -33,13 +33,13 @@ func activate(position: Vector2, direction: float, dmg: int, pene: int, range: f
 	damage = dmg
 	penetration_chance = pene
 	effective_range = range
-	visible = true 
 	set_physics_process(true)
 	hitbox.monitoring = true
 	hitbox.monitorable = true
 	damage_reduced = false
 	damage_negated = false
 	distance_traveled = 0
+	visible = true 
 	points_gain = 5.0
 
 func deactivate():

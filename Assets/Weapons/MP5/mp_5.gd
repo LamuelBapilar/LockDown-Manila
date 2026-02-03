@@ -22,7 +22,7 @@ extends Sprite2D
 var gun_size: float = 0.55
 var can_fire: bool = true
 var isloaded: bool = true
-var recoil_shake: float = 15
+var recoil_shake: float = 8
 var recoil_shake_duration: float = 0.1
 var gun_noise: int = 350 # how loud the gun
 var mag_size: int = 30 
@@ -40,6 +40,7 @@ var running_max_recoil: float = 16.0 # max accuracy penalty while running
 var recoil_increment: float = 1.5 # additional accuracy penalty per shot
 var running_recoil_increment: float = 2.5 # additional accuracy penalty per shot while running
 var recoil_decrement: float = 0.01 # accuracy recovery rate per frame(delta)
+var aim_range = 1.42
 
 
 func _ready() -> void:
@@ -51,6 +52,18 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	
 	look_at(get_global_mouse_position()) # point weapon where the mouse cursor is 
+	
+	if user.has_method("aim"):
+		if Input.is_action_pressed("ui_aim"):
+			recoil_increment = 1
+			recoil_shake = 6
+			user.aim(aim_range)
+			user.canRun = false
+		else:
+			recoil_increment = 1.5
+			recoil_shake = 8
+			user.aim(1.5)
+			user.canRun = true
 	
 	#handle crosshair display
 	if user_crossair.has_method("handle_recoil") and current_recoil > accuracy:

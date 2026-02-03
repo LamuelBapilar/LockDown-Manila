@@ -29,9 +29,11 @@ extends Node2D
 
 var DuckScene := preload("res://Enemies/Duck/Duck.tscn") 
 var AswangScene := preload("res://Enemies/Ghoul/ghoul.tscn") 
+var PreacherScene := preload("res://Enemies/Cultist/Cultist.tscn") 
 var AswangSpawned: int= 0
 var alive_ghouls_allowed: int = 40
 var alive_ghouls: int = clamp(0, 0, alive_ghouls_allowed)
+var Allowed = false
 
 func _ready():
 	randomize()  # para gumana ang randomness
@@ -90,12 +92,12 @@ func spawn_enemy(spawn: Node2D):
 	var target_spawn = spawn
 	var new_mob
 	
-	if alive_ghouls <= alive_ghouls_allowed:
+	if alive_ghouls <= alive_ghouls_allowed and Allowed:
 		AswangSpawned += 1
 		alive_ghouls += 1
 		
-		if randnum >= 9:
-			new_mob = DuckScene.instantiate()
+		if randnum >= 8:
+			new_mob = PreacherScene.instantiate()
 		else:
 			new_mob = AswangScene.instantiate()
 		
