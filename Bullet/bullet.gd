@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var bullet_splash = preload("res://Bullet_Splash/Bullet_Splash.tscn")
 @onready var bullet_timer = $BulletTimer
+@onready var visibility_timer = $VisibilityTimer
 @onready var hitbox = $Hitbox
 @onready var collision = $Hitbox/CollisionShape2D
 var character_origin = null
@@ -18,6 +19,7 @@ var points_gain = 0.0
 
 func  _ready() -> void:
 	randomize()
+	visibility_timer.start
 
 
 func _physics_process(delta: float) -> void:
@@ -39,13 +41,14 @@ func activate(position: Vector2, direction: float, dmg: int, pene: int, range: f
 	damage_reduced = false
 	damage_negated = false
 	distance_traveled = 0
-	visible = true 
+	visibility_timer.start()
 	points_gain = 5.0
 
 func deactivate():
+	bullet_timer.stop()
+	visibility_timer.stop()
 	visible = false
 	set_physics_process(false)
-	bullet_timer.stop()
 	hitbox.set_deferred("monitoring", false)
 	hitbox.set_deferred("monitorable", false)
 
@@ -95,3 +98,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		#bullet_velocity = bullet_velocity * -1# reverse the direction of the bullet
 		#global_rotation_degrees = 180 - global_rotation_degrees # make bullet bounce off 
 		#hitbox.collision_mask = 2 | 4 | 32 #make the player also the target
+
+
+func _on_visibility_timer_timeout() -> void:
+	visible = true 

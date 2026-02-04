@@ -1,4 +1,4 @@
-[gd_scene load_steps=106 format=4 uid="uid://tpc76ofe6e5c"]
+[gd_scene load_steps=107 format=4 uid="uid://tpc76ofe6e5c"]
 
 [ext_resource type="Script" uid="uid://ia1ph8cp4t55" path="res://main.gd" id="1_3dxm6"]
 [ext_resource type="PackedScene" uid="uid://d3t63m1woco41" path="res://Player/player.tscn" id="6_3dxm6"]
@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" uid="uid://dfvyqtjioy0yy" path="res://Assets/Turret/Turret Gun/Turret_Gun.tscn" id="32_40n85"]
 [ext_resource type="PackedScene" uid="uid://cyd2lifse5edr" path="res://Interactibles/Gates.tscn" id="33_gb15f"]
 [ext_resource type="PackedScene" uid="uid://g4eyhwytjx8d" path="res://Weapon_Spawn/AK47/ak_47_spawn.tscn" id="33_sph85"]
+[ext_resource type="PackedScene" uid="uid://b0damqbj6ubul" path="res://Weapon_Spawn/M4A1/m_4a_1_spawn.tscn" id="34_sph85"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5mvff"]
 size = Vector2(40.625, 57)
@@ -4098,7 +4099,7 @@ autostart = true
 path_postprocessing = 1
 
 [node name="Player" parent="." instance=ExtResource("6_3dxm6")]
-position = Vector2(-196, 332)
+position = Vector2(-192, 320)
 
 [node name="BulletPool" type="Node2D" parent="."]
 position = Vector2(-72, -688)
@@ -4431,6 +4432,12 @@ position = Vector2(1205, -90)
 [node name="mp5_spawn" parent="." instance=ExtResource("19_5tuhn")]
 position = Vector2(1987, 729)
 
+[node name="ak47_spawn" parent="." instance=ExtResource("33_sph85")]
+position = Vector2(1584, 1770)
+
+[node name="m4a1_spawn" parent="." instance=ExtResource("34_sph85")]
+position = Vector2(4186, 2284)
+
 [node name="CharacterBody2D" parent="." instance=ExtResource("21_devvj")]
 position = Vector2(1846, 2508)
 
@@ -4492,9 +4499,6 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Town_Area"]
 position = Vector2(789.5, 431.5)
 shape = SubResource("RectangleShape2D_5mkgo")
-
-[node name="ak47_spawn" parent="." instance=ExtResource("33_sph85")]
-position = Vector2(1584, 1770)
 
 [connection signal="timeout" from="spawn1/Spawn Timer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="timeout" from="spawn2/Spawn Timer2" to="." method="_on_spawn_timer_2_timeout"]

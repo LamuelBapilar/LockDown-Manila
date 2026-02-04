@@ -92,9 +92,11 @@ volume_db = 2.667
 
 [node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_buqud")
+volume_db = 6.0
 
 [node name="CycleSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_kxim2")
+volume_db = 3.0
 
 [node name="NoAmmoSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_buqud")

@@ -89,6 +89,7 @@ stream = ExtResource("4_daclh")
 
 [node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_icfuh")
+volume_db = 6.0
 
 [node name="NoAmmoSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_daclh")

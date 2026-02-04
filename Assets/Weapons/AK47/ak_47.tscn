@@ -92,7 +92,7 @@ volume_db = 6.0
 
 [node name="ReloadSFX" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_mne86")
-volume_db = 3.0
+volume_db = 6.0
 pitch_scale = 4.0
 
 [node name="NoAmmoSFX" type="AudioStreamPlayer2D" parent="."]

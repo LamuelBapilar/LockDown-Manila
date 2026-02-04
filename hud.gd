@@ -13,6 +13,7 @@ extends CanvasLayer
 var bullethhudScene := preload("res://Bullet_Hud/Bullet_Hud.tscn")
 var bullet_png := preload("res://Assets/Weapons/bullet_display.png") 
 var ak_bullet_png := preload("res://Assets/Weapons/AK_bullet_display.png")
+var m4_bullet_png := preload("res://Assets/Weapons/M4_bullet_display.png")
 var shell_png := preload("res://Assets/Weapons/Shell_display.png")
 
 var current_HP = 100.0
@@ -72,6 +73,8 @@ func update_bullet_hud_texture(texture):
 			chosen_texture = shell_png
 		"AK_bullet_png":
 			chosen_texture = ak_bullet_png
+		"M4_bullet_png":
+			chosen_texture = m4_bullet_png
 	
 	if current_bullet_hud_texture != chosen_texture:
 		for i in range(ammocounter.get_child_count()):

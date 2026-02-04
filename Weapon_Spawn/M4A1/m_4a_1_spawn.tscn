@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0damqbj6ubul"]
+
+[ext_resource type="Texture2D" uid="uid://piiffbtpv60r" path="res://Assets/Weapons/M4A1/M4A1_Outline.png" id="1_4o8eo"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="2_2xnj2"]
+[ext_resource type="Script" uid="uid://cfwvdq5pwtpm7" path="res://Weapon_Spawn/M4A1/m_4a_1_spawn.gd" id="2_oohs6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oohs6"]
+radius = 229.168
+
+[node name="m4a1_spawn" type="Sprite2D"]
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("1_4o8eo")
+script = ExtResource("2_oohs6")
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(2.5, 42.5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 10
+position = Vector2(-12.5, 192.5)
+shape = SubResource("CircleShape2D_oohs6")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -362.5
+offset_top = -155.0
+offset_right = 363.5
+offset_bottom = 69.9997
+theme_override_fonts/font = ExtResource("2_2xnj2")
+theme_override_font_sizes/font_size = 40
+text = "[E] 1200 Buy M4A1
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
