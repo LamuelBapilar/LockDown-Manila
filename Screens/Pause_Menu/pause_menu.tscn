@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://cubl7h2eeapb3"]
+[gd_scene load_steps=12 format=3 uid="uid://cubl7h2eeapb3"]
 
 [ext_resource type="Script" uid="uid://cf8t0j4evi1am" path="res://Screens/Pause_Menu/pause_menu.gd" id="1_m7m4n"]
 [ext_resource type="Texture2D" uid="uid://bpu3nvo6hug1c" path="res://Assets/Miscellanoues/Clipboard.png" id="2_0xbg6"]
 [ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="3_r1y53"]
+[ext_resource type="AudioStream" uid="uid://buqbn3s14ff4v" path="res://Assets/SFX/maledeathsfx.mp3" id="4_c686e"]
 [ext_resource type="AudioStream" uid="uid://c6h0ldj4jqad1" path="res://Assets/SFX/tear-paper-103161.mp3" id="4_xwmi3"]
 [ext_resource type="AudioStream" uid="uid://b8lfcagp6a77j" path="res://Assets/SFX/pencil-writing-on-paper-84424.mp3" id="5_c686e"]
 
@@ -97,6 +98,11 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_c686e")
 text = "Quit
 "
+
+[node name="GameoverSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
+position = Vector2(-450, -156.5)
+stream = ExtResource("4_c686e")
+volume_db = 7.172
 
 [node name="PaperSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
 position = Vector2(186, 165.5)

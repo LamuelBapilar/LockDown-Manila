@@ -96,7 +96,9 @@ func spawn_enemy(spawn: Node2D):
 		AswangSpawned += 1
 		alive_ghouls += 1
 		
-		if randnum >= 8:
+		if randnum >= 9:
+			new_mob = DuckScene.instantiate()
+		elif randnum >= 6:
 			new_mob = PreacherScene.instantiate()
 		else:
 			new_mob = AswangScene.instantiate()

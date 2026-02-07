@@ -3,9 +3,16 @@ extends Control
 var start_pos: Vector2
 var hidden_pos: Vector2
 
+@onready var player = $"../../.."
 @onready var blackscreen = $BlackScreen
 @onready var papersfx = $PanelContainer/PaperSFX
 @onready var writingsfx = $PanelContainer/WritingSFX
+@onready var gameoversfx = $PanelContainer/GameoverSFX
+
+@onready var headerlabel = $PanelContainer/VBoxContainer/Pause
+@onready var resumebutton = $PanelContainer/VBoxContainer/VBoxContainer2/Resume
+
+var isGameover = false
 
 func _ready() -> void:
 	start_pos = position
@@ -15,14 +22,28 @@ func _ready() -> void:
 	self.visible = false
 	blackscreen.visible = false
 	blackscreen.modulate.a = 0
+	
+	get_tree().paused = false
+	close_menu()
+
 
 
 func _process(_delta: float) -> void:
 	escape_button()
+	gameover()
 
+func gameover():
+	if !player.isAlive:
+		headerlabel.text = "You Are Dead"
+		resumebutton.visible = false
+		if !isGameover:
+			gameoversfx.play()
+			isGameover = true
+		open_menu()
 
 func escape_button():
-	if Input.is_action_just_pressed("ui_pause"):
+	
+	if Input.is_action_just_pressed("ui_pause") and player.isAlive:
 		if get_tree().paused:
 			close_menu()
 		else:

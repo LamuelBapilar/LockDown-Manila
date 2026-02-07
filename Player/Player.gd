@@ -31,7 +31,7 @@ extends CharacterBody2D
 @export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
 @export var runspeed := 200
-@export var current_points := 5000
+@export var current_points := 1000
 @export var zoom_dripcheck := 5.0
 @export var fps_limit := 80
 var decibels: int = 0

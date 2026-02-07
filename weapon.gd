@@ -23,7 +23,7 @@ var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
 # Resource preload types
 var primary: PackedScene = M4A1
-var secondary: PackedScene = G17
+var secondary: PackedScene = AK47
 
 # Instances
 var primary_instance: Node2D

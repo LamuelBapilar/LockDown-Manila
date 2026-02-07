@@ -13,7 +13,7 @@ config_version=5
 config/name="Survive_The_Night"
 run/main_scene="uid://tpc76ofe6e5c"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://dekjxkdno5we2"
 
 [debug]
 
@@ -24,7 +24,7 @@ settings/stdout/print_fps=true
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/size/mode=3
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/vsync/vsync_mode=0
 
 [input]
