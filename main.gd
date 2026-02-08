@@ -33,7 +33,7 @@ var PreacherScene := preload("res://Enemies/Cultist/Cultist.tscn")
 var AswangSpawned: int= 0
 var alive_ghouls_allowed: int = 40
 var alive_ghouls: int = clamp(0, 0, alive_ghouls_allowed)
-@export var Allowed = true
+@export var Allowed = false
 
 func _ready():
 	randomize()  # para gumana ang randomness

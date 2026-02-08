@@ -73,7 +73,7 @@ func _on_quit_pressed() -> void:
 	var tween = create_tween()
 	tween.tween_property(blackscreen, "modulate:a", 1.0, 1) # fade to black 0.5 sec
 	tween.finished.connect(func():
-		get_tree().quit() 
+		get_tree().change_scene_to_file("res://Screens/Main_Menu/main_menu.tscn")
 	)
 
 
