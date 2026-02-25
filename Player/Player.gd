@@ -31,28 +31,44 @@ extends CharacterBody2D
 @export var running_stamina_reduction: float = 0.2
 @export var walkspeed := 120
 @export var runspeed := 200
-@export var current_points := 1000
+@export var current_points := 600
 @export var zoom_dripcheck := 5.0
 @export var fps_limit := 80
 var decibels: int = 0
 var gunshot_decibels: int = 0
 var isDead = false
-var canRun = true
+var canRun = false
+var isReloading = false
 
+# debuff conditions
+var fracture = false
+var bleed = false
+var poison = false
 
 func _ready():
 	randomize()
 	player.play("idle")
-	Engine.max_fps = fps_limit
+	#Engine.max_fps = fps_limit
 	animation_player_shader = player.material.duplicate()
 	player.material = animation_player_shader
 	hurteffect.modulate.a = 0
+	debuff()
 
 func _physics_process(delta):
 	
 	fps.text = "FPS:" + str(Engine.get_frames_per_second())
 	points.text = str(current_points)
 	
+	 
+	#var direction = get_global_mouse_position() - flashlight.global_position
+	#flashlight.rotation = direction.angle()
+	debuff()
+	controls()
+	health_indicator()
+	move_and_slide()
+	noise_generator(decibels)
+
+func controls():
 	var input_vector = Vector2(
 		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
 		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
@@ -92,12 +108,7 @@ func _physics_process(delta):
 	else:
 		player.flip_h = false
 		player.z_index = -1
-	 
-	#var direction = get_global_mouse_position() - flashlight.global_position
-	#flashlight.rotation = direction.angle()
-	health_indicator()
-	move_and_slide()
-	noise_generator(decibels)
+
 
 func handle_points(received, operation):
 	if operation == "increase":
@@ -109,11 +120,12 @@ func handle_points(received, operation):
 		else:
 			print("Not Enough Points")
 
+
 func health_indicator():
 	var effect_visibility = 0.0
 	
 	if isAlive:
-		if health < 20.0:
+		if health < 20.0 and !bleed:
 			effect_visibility = 0.6
 			health_recovery = 0.03
 			if not heart_sfx.playing:
@@ -126,8 +138,14 @@ func health_indicator():
 		
 		if stamina < 100.0 and !Input.is_action_pressed("ui_sprint") or stamina < 100.0 and !canRun:
 			stamina += stamina_recovery
-		if health < 100.0:
+		
+		if health < 100.0 and !bleed:
 			health += health_recovery
+		if bleed and health >= 10.0:
+			effect_visibility = 0.4
+			health -= 0.02
+			hud.damage_HP(health)
+		
 		hud.handle_stamina_health(stamina, health)
 		
 		if hurteffect.modulate.a > effect_visibility:
@@ -141,6 +159,7 @@ func noise_generator(sound):
 		noise_shape.radius = sound
 		noise_radius.show_radius(sound)  # make sure `show_radius()` exists or is a custom function
 
+
 func gunshot_generator(gunshot):
 	if gunshot_decibels >= 0:
 		gunshot_shape.radius = gunshot
@@ -148,11 +167,13 @@ func gunshot_generator(gunshot):
 		gunshot_timer.start()
 		
 
+
 func _on_gunshot_timer_timeout() -> void:
 	gunshot_decibels = 0
 	gunshot_shape.radius = 0
 	noise_radius.show_radius(0)
 	gunshot_timer.stop()
+
 
 # handles sound pitch to random
 func _on_walking_sfx_finished() -> void:
@@ -215,5 +236,22 @@ func _on_heart_sfx_finished() -> void:
 	heart_sfx.pitch_scale = pitch
 	heart_sfx.play()
 
+
 func aim(aimRange):
 	camera.user_range = aimRange
+
+func debuff():
+	if fracture or isReloading:
+		canRun = false
+	else:
+		canRun = true
+	
+	if bleed:
+		bleed = true
+	else:
+		bleed = false
+	
+	if poison:
+		pass
+	else:
+		pass

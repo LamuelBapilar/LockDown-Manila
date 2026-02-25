@@ -10,6 +10,9 @@ extends CanvasLayer
 
 @onready var ammolabel = $Control/Ammo
 @onready var ammocounter = $Control/Ammo/AmmoCounter
+@onready var effectcounter = $Control/EffectCounter
+
+var debuffhudscene := preload("res://Icon_Hud/debuff_buff_hud.tscn")
 var bullethhudScene := preload("res://Bullet_Hud/Bullet_Hud.tscn")
 var bullet_png := preload("res://Assets/Weapons/bullet_display.png") 
 var ak_bullet_png := preload("res://Assets/Weapons/AK_bullet_display.png")
@@ -47,6 +50,49 @@ func handle_bullets(current_bullets, spare_bullets, status, texture):
 	ammolabel.text = current_ammo
 	update_bullet_hud(current_bullets)
 	update_bullet_hud_texture(texture)
+
+func spawn_debuff_hud(value):
+	# check existing debuffs
+	for child in effectcounter.get_children():
+		print("matched")
+		if child.value == value:
+			var timer = child.get_node_or_null("Timer")
+			if timer:
+				match value:
+					"fracture":
+						timer.wait_time = 20.0
+					"bleed":
+						timer.wait_time = 5.0
+					_:
+						timer.wait_time = 6.0
+				timer.start()
+			return  
+
+	# spawn new debuff
+	var debuff = debuffhudscene.instantiate()
+	debuff.value = value
+	effectcounter.add_child(debuff)
+
+	var debuff_type = debuff.get_node("AnimatedSprite2D")
+	var debuff_duration = debuff.get_node("Timer")
+
+	match value:
+		"fracture":
+			debuff_duration.wait_time = 7.0
+			debuff_type.play("fracture")
+		"bleed":
+			debuff_duration.wait_time = 5.0
+			debuff_type.play("bleed")
+		"poisoned":
+			debuff_duration.wait_time = 10.0
+			debuff_type.play("poison")
+		_:
+			debuff_duration.wait_time = 6.0
+			debuff_type.play("fracture")
+
+	debuff_duration.start()
+
+
 
 
 func spawn_bullets_hud(amount: int):
@@ -94,5 +140,19 @@ func screen_fade_in():
 	blackscreentween.tween_property(blackscreen, "modulate:a", 0, 3) 
 	blackscreentween.finished.connect(func():
 		blackscreen.visible = false
+		loadingscreen.visible = false
+	)
+
+func wave_fade_in(wave_num):
+	loadingscreen.text = "Wave " + str(wave_num)
+	loadingscreen.visible = true
+	loadingscreen.modulate.a = 0.0
+	
+	var tween = create_tween()
+	tween.tween_property(loadingscreen, "modulate:a", 1.0, 0.8)
+	tween.tween_interval(1.0)
+	tween.tween_property(loadingscreen, "modulate:a", 0.0, 0.8)
+	
+	tween.finished.connect(func():
 		loadingscreen.visible = false
 	)

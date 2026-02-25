@@ -5,7 +5,7 @@ extends Control
 @onready var themesfx = $PanelContainer/ThemeSFX
 @onready var versionlabel = $Version
 
-var version = "Ver. 0.5.18"
+var version = "Ver. 0.5.19"
 
 var backgrounds = [
 	preload("res://Assets/Miscellanoues/background1.png"),
@@ -56,7 +56,7 @@ func _on_theme_sfx_finished() -> void:
 # --------------------
 
 func _on_new_game_pressed() -> void:
-	pass # Replace with your function
+	pass # for future campaign
 
 
 # Survival button with fade-to-black transition

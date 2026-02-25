@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var player = $".."
+
 # Crossair Resources
 @onready var crossair = $Crossair
 @onready var crossairup = $Crossair/Up
@@ -22,8 +24,8 @@ var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
 
 # Resource preload types
-var primary: PackedScene = M4A1
-var secondary: PackedScene = AK47
+var primary: PackedScene = G17
+var secondary: PackedScene = G17
 
 # Instances
 var primary_instance: Node2D
@@ -57,13 +59,13 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ui_switch_gun"):
+	if Input.is_action_just_pressed("ui_switch_gun") and !player.isReloading:
 		switch_gun_equipped()
 	
-	if Input.is_action_just_pressed("ui_primary_gun"):
+	if Input.is_action_just_pressed("ui_primary_gun") and !player.isReloading:
 		switch_to_primary()
 	
-	if Input.is_action_just_pressed("ui_secondary_gun"):
+	if Input.is_action_just_pressed("ui_secondary_gun") and !player.isReloading:
 		switch_to_secondary()
 	
 	# Crosshair Follow Mouse

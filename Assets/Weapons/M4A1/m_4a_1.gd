@@ -21,6 +21,7 @@ extends Sprite2D
 
 var gun_size: float = 0.4
 var can_fire: bool = true
+var can_aim: bool = true
 var isloaded: bool = true
 var recoil_shake: float = 10
 var recoil_shake_duration: float = 0.1
@@ -54,7 +55,7 @@ func _process(_delta: float) -> void:
 	look_at(get_global_mouse_position()) # point weapon where the mouse cursor is 
 	
 	
-	if user.has_method("aim"):
+	if user.has_method("aim") and can_aim:
 		if Input.is_action_pressed("ui_aim"):
 			recoil_increment = 3
 			recoil_shake = 8
@@ -163,6 +164,8 @@ func reload_gun ():
 			if user.has_method("talk_generator"):
 				user.talk_generator("Reloading...")
 				can_fire = false
+				can_aim = false
+				user.isReloading = true
 				reload.start()
 				reload_sfx.play()
 	else:
@@ -181,7 +184,10 @@ func _on_reload_timeout() -> void:
 	
 	isloaded = true
 	can_fire = true
+	can_aim = true
+	user.isReloading = false
 	reload.stop()
+
 
 
 func _on_rpm_timeout() -> void:

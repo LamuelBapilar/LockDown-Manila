@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 # External resource
 @onready var Player: CharacterBody2D = get_node("../Player")
+@onready var Player_hud: CanvasLayer = get_node("../Player/HUD")
 @onready var bloodsplatter: PackedScene = preload("res://Blood/blood_splatter.tscn")
 @onready var flesh_scene = preload("res://Gore/Flesh/flesh.tscn")
 @onready var Map = get_tree().current_scene
@@ -29,6 +30,8 @@ extends CharacterBody2D
 @export var damage: float = 10
 @export var attack_distance: float = 25.0
 @export var kill_points: float = 20.0
+@export var debuff_chance: float = 20.0
+@export var debuff: String = "bleed"
 
 # Not Editable Data
 var canMove: bool = true
@@ -193,6 +196,10 @@ func attack_target() -> void:
 		animation.play("attack")
 		attacktimer.start()
 		movetimer.start()
+		var rand_chance = randf_range(0.0, 100.0)
+		
+		if rand_chance < debuff_chance:
+			Player_hud.spawn_debuff_hud(debuff)
 
 func _on_hit_box_area_entered(detected_hurtbox: Area2D) -> void:
 	if detected_hurtbox.name == "HurtBox" and isAlive and canAttack:

@@ -571,13 +571,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pukhd"]
-size = Vector2(6, 6)
+size = Vector2(5, 5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t6k82"]
-size = Vector2(23, 38)
+size = Vector2(21, 26)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_50r3l"]
-radius = 26.0192
+radius = 34.0588
 
 [node name="Cultist" type="CharacterBody2D"]
 collision_layer = 4
@@ -588,20 +588,20 @@ script = ExtResource("1_kvqcf")
 
 [node name="Animation" type="AnimatedSprite2D" parent="AnimationManager"]
 material = SubResource("ShaderMaterial_bu6cx")
-position = Vector2(4, -12)
-scale = Vector2(0.191406, 0.179688)
+position = Vector2(3, -16)
+scale = Vector2(0.19, 0.179)
 sprite_frames = SubResource("SpriteFrames_01ree")
 animation = &"run"
 frame = 16
 frame_progress = 1.0
 
 [node name="Dead" type="Sprite2D" parent="AnimationManager"]
-position = Vector2(0, -1)
-scale = Vector2(0.191406, 0.167969)
+position = Vector2(-2, -5)
+scale = Vector2(0.18, 0.172)
 texture = ExtResource("6_kvqcf")
 
 [node name="Collision" type="CollisionShape2D" parent="."]
-position = Vector2(1, 2)
+position = Vector2(1, -1)
 shape = SubResource("RectangleShape2D_pukhd")
 
 [node name="HurtBox" type="Area2D" parent="."]
@@ -611,7 +611,7 @@ collision_mask = 8
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
-position = Vector2(-0.5, -10)
+position = Vector2(-0.5, -7)
 shape = SubResource("RectangleShape2D_t6k82")
 
 [node name="HitBox" type="Area2D" parent="."]
@@ -619,7 +619,7 @@ collision_layer = 4
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
-position = Vector2(3, -5)
+position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_50r3l")
 
 [node name="AttackTimer" type="Timer" parent="HitBox"]

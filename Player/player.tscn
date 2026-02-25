@@ -465,6 +465,16 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 50
 
+[node name="EffectCounter" type="GridContainer" parent="HUD/Control"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 88.0
+offset_right = 478.0
+offset_bottom = 128.0
+theme_override_constants/h_separation = 50
+theme_override_constants/v_separation = 50
+columns = 10
+
 [node name="Pause_Menu" parent="HUD/Control" instance=ExtResource("4_7emwf")]
 layout_mode = 1
 
