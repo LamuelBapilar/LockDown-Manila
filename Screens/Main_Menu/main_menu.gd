@@ -6,6 +6,7 @@ extends Control
 @onready var versionlabel = $Version
 
 var version = "Ver. 0.5.19"
+var survival_instance = "res://Main.tscn"
 
 var backgrounds = [
 	preload("res://Assets/Miscellanoues/background1.png"),
@@ -74,7 +75,7 @@ func _on_survival_pressed() -> void:
 	fade.z_index = -1
 	fading_out = false
 	fade_speed = original_speed
-	get_tree().change_scene_to_file("res://Main.tscn")
+	get_tree().change_scene_to_file(survival_instance)
 
 
 func _on_quit_pressed() -> void:

@@ -176,8 +176,9 @@ func attack_target() -> void:
 	explosion.play("explode")
 	pop_sfx.play()
 	laugh_sfx.stop()
-		
+	
 	for area in hitbox.get_overlapping_areas():
+		# damage nearby targets
 		if area.name == "HurtBox":
 			var enemy = area.get_parent()
 			if enemy != self and enemy.has_method("take_damage"):
@@ -185,12 +186,14 @@ func attack_target() -> void:
 					enemy.take_damage(damage * 5, 0, null)
 				else:
 					enemy.take_damage(damage, 0, null)
-		if area.name == "PhysicsArea":
+		# simulate shockwave caused by explosion to the nearby physic objects
+		if area.name == "PhysicsArea": 
 			var parent_body = area.get_parent()
 			var dir = (parent_body.global_position - global_position).normalized()
 			var dist = global_position.distance_to(parent_body.global_position)
 			var force = explosion_force * (1.0 - clamp(dist / explosion_radius, 0.0, 1.0))
 			parent_body.apply_impulse(dir * force)
+	
 	hitboxrange.energy = 0
 	take_damage(damage, 0, null)
 

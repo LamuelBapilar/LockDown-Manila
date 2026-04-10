@@ -335,12 +335,12 @@ size = Vector2(10, 6.66667)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fylei"]
 size = Vector2(56.6667, 53.3333)
 
-[sub_resource type="Gradient" id="Gradient_xp1tx"]
+[sub_resource type="Gradient" id="Gradient_8og3l"]
 offsets = PackedFloat32Array(0.0933333, 0.866667)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_us78t"]
-gradient = SubResource("Gradient_xp1tx")
+gradient = SubResource("Gradient_8og3l")
 fill = 1
 fill_from = Vector2(0.512195, 0.49187)
 fill_to = Vector2(0.95935, 0.126016)

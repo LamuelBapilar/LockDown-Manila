@@ -45,6 +45,10 @@ var damage_taken: int = 0
 var path_update_interval: float = 0.5 * randf_range(1.0, 1.5) # seconds
 var path_update_timer: float = 0.0
 
+# Obtainable Debuffs
+var flash = false
+var onfire = false
+
 
 func _ready() -> void:
 	randomize()
@@ -72,9 +76,18 @@ func _physics_process(delta: float) -> void:
 
 # Navigation Functions
 func navigate_to_enemy() -> void:
-	if canMove:
+	
+	if flash:
+		pathfind.set_velocity(Vector2.ZERO)
+		return
+	
+	if canMove and !flash:
 		if path_update_timer <= 0.0:
-			pathfind.target_position = Player.global_position
+			if onfire:
+				var random_offset = Vector2(randf_range(-100, 100), randf_range(-100, 100))
+				pathfind.target_position = global_position + random_offset
+			else:
+				pathfind.target_position = Player.global_position
 			path_update_timer = path_update_interval
 		
 		if not pathfind.is_navigation_finished():
@@ -93,6 +106,7 @@ func navigate_to_enemy() -> void:
 	else:
 		pathfind.set_velocity(Vector2.ZERO)
 
+
 func flip_animation() -> void:
 	# Flip visual
 		if velocity.x > 0:
@@ -102,19 +116,27 @@ func flip_animation() -> void:
 			animation.flip_h = true
 			dead_sprite.flip_h = true
 
+
 func _on_pathfinding_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
+
 
 func _on_move_timer_timeout() -> void:
 	canMove = true
 
+
 func _on_walk_sfx_finished() -> void:
-	pass
+	walk_sfx.play()
 
 
 # Taking Damage Functions 
 func take_damage(damage_received, point_received ,user):
-	health -= damage_received
+	var damage_multiplier = 1
+	
+	if flash:
+		damage_multiplier = 2
+	
+	health -= damage_received * damage_multiplier
 	attacker = user
 	
 	if user != null and user.has_method("handle_points"):
@@ -130,7 +152,9 @@ func take_damage(damage_received, point_received ,user):
 		var pitch = randf_range(2, 2.5)
 		hit_sfx.pitch_scale = pitch
 		hit_sfx.play()
-		spawn_flesh()
+		
+		if damage_received > 10:
+			spawn_flesh()
 		
 	
 	if health <= 0:
@@ -138,6 +162,7 @@ func take_damage(damage_received, point_received ,user):
 		verify_dead()
 		walk_sfx.stop()
 		set_deferred("collision_mask", 0)
+		set_deferred("collision_layer", 0)
 		pathfind.set_deferred("avoidance_layers", 0)
 		pathfind.set_deferred("avoidance_mask", 0)
 		hurtbox.set_deferred("monitorable", false)
@@ -153,6 +178,29 @@ func take_damage(damage_received, point_received ,user):
 	
 
 
+func inflict_debuff(debuff: String):
+	match debuff:
+		
+		"flash":
+			if !flash and isAlive:
+				flash = true
+				var flash_scene = preload("res://Assets/Debuff_scene/flash_debuff.tscn")
+				var flash_instance = flash_scene.instantiate()
+				add_child(flash_instance)
+				await get_tree().create_timer(6.0).timeout
+				flash = false
+		"onfire":
+			if !onfire:
+				onfire = true
+				var fire_scene = preload("res://Assets/Weapons/Molotov/fire_debuff.tscn")
+				var fire_instance = fire_scene.instantiate()
+				add_child(fire_instance)
+				await get_tree().create_timer(12.0).timeout
+				onfire = false
+		_:
+			pass
+
+
 func verify_dead():
 	if !isAlive and !isDead:
 		Map.alive_ghouls -= 1
@@ -164,26 +212,32 @@ func verify_dead():
 	else:
 		return
 
+
 func flash_white():
 	animation_ghoul_shader.set_shader_parameter("flash_strength", 1.0)
 	await get_tree().create_timer(0.05).timeout
 	animation_ghoul_shader.set_shader_parameter("flash_strength", 0.0)
+
 
 func spawn_flesh():
 	var flesh = flesh_scene.instantiate()
 	get_tree().current_scene.add_child(flesh)
 	flesh.global_position = global_position
 
+
 func damage_dealt(hit_damage):
 	debug_indicator.clear()
 	debug_indicator.add_text(hit_damage)
 	debug_indicator_timer.start()
 
+
 func _on_timer_timeout() -> void:
 	debug_indicator.clear()
 
+
 func _on_despawn_timer_timeout() -> void:
 	queue_free()
+
 
 # Attacking Enemy Function
 func attack_target() -> void:
@@ -201,15 +255,29 @@ func attack_target() -> void:
 		if rand_chance < debuff_chance:
 			Player_hud.spawn_debuff_hud(debuff)
 
+func debuff_monitor():
+	if flash:
+		flash = true
+		print("flash")
+	else:
+		flash = false
+	
+	if onfire:
+		pass
+	else:
+		pass
+
 func _on_hit_box_area_entered(detected_hurtbox: Area2D) -> void:
 	if detected_hurtbox.name == "HurtBox" and isAlive and canAttack:
 		target = detected_hurtbox.get_parent()
+
 
 func _on_hit_box_area_exited(detected_hurtbox: Area2D) -> void:
 	if detected_hurtbox.name == "HurtBox":
 		var current_target = detected_hurtbox.get_parent()
 		if current_target == target:
 			target = null
+
 
 func _on_attack_timer_timeout() -> void:
 	canAttack = true
@@ -221,7 +289,6 @@ func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	animation_manager.visible = true
 	$HitBox/CollisionShape2D.set_deferred("disabled", false)
 	$Collision.set_deferred("disabled", false)
-
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

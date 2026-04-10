@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccux4vqstpx85"]
+
+[ext_resource type="Texture2D" uid="uid://ba10kid42rp5n" path="res://Assets/Weapons/Grenade/Grenade_Safe.png" id="1_ysw08"]
+
+[node name="grenade_hud" type="TextureRect"]
+offset_right = 4.0
+offset_bottom = 4.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ysw08")
+offset = Vector2(2, -3)

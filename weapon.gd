@@ -15,6 +15,8 @@ var current_accuracy = 0.0
 var current_recoil = 0.0
 var current_range_distance = 0.0
 
+# gun packscene
+
 var MP5: PackedScene = preload("res://Assets/Weapons/MP5/mp_5.tscn")
 var AK47: PackedScene = preload("res://Assets/Weapons/AK47/ak_47.tscn")
 var M4A1: PackedScene = preload("res://Assets/Weapons/M4A1/m_4a_1.tscn")
@@ -22,15 +24,23 @@ var G17: PackedScene = preload("res://Assets/Weapons/G17/g_17.tscn")
 var R870: PackedScene = preload("res://Assets/Weapons/R870/r_870.tscn")
 var Python: PackedScene = preload("res://Assets/Weapons/Python/python.tscn")
 
+# throwables packscene
 
-# Resource preload types
+var Grenade: PackedScene = preload("res://Assets/Weapons/Grenade/grenade.tscn")
+var Molotov: PackedScene = preload("res://Assets/Weapons/Molotov/Molotov.tscn")
+var Flashbang: PackedScene = preload("res://Assets/Weapons/Flashbang/flashbang.tscn")
+
+# Resource preload types	
 var primary: PackedScene = G17
-var secondary: PackedScene = G17
+var secondary: PackedScene = Grenade
+var throwable: PackedScene = Flashbang
 
 # Instances
 var primary_instance: Node2D
 var secondary_instance: Node2D
+var throwable_instance: Node2D
 var equipped_instance: Node2D
+var last_gun_instance: Node2D
 var queued_instance: Node2D
 
 @onready var switch_gun: Timer = $Switch_gun
@@ -42,9 +52,11 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	primary_instance = primary.instantiate() as Node2D
 	secondary_instance = secondary.instantiate() as Node2D
+	throwable_instance = throwable.instantiate() as Node2D
 
 	weapon.add_child(primary_instance)
 	weapon.add_child(secondary_instance)
+	weapon.add_child(throwable_instance)
 
 	# Initial equip
 	equipped_instance = primary_instance
@@ -57,6 +69,11 @@ func _ready() -> void:
 	secondary_instance.set_process(false)
 	secondary_instance.set_physics_process(false)
 
+	# Disable throwable by default
+	throwable_instance.visible = false
+	throwable_instance.set_process(false)
+	throwable_instance.set_physics_process(false)
+
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_switch_gun") and !player.isReloading:
@@ -68,13 +85,33 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_secondary_gun") and !player.isReloading:
 		switch_to_secondary()
 	
+	if Input.is_action_just_pressed("ui_primary_throwable") and !player.isReloading:
+		switch_throwable_equipped()
+	
+	if Input.is_action_just_pressed("ui_quickthrow_throwable") and !player.isReloading:
+		quick_throw_throwable()
+	
 	# Crosshair Follow Mouse
 	crossair.global_position = get_global_mouse_position() # crossair follow mouse
 	crossair.global_rotation = 0 # prevent spinning of crossair
 	handle_range()
 	
 
+func quick_throw_throwable() -> void:
+	if throwable_instance and throwable_instance.has_method("quickthrow") and throwable_instance.canThrow:
+		throwable_instance.quickthrow()
 
+func switch_throwable_equipped() -> void:
+	if switch_gun.is_stopped():
+		switchSFX.play()
+		switch_gun.start()
+	
+		# remember last gun
+		if equipped_instance != throwable_instance:
+			last_gun_instance = equipped_instance
+	
+		disable_gun(equipped_instance)
+		queued_instance = throwable_instance
 
 func switch_gun_equipped() -> void:
 	if switch_gun.is_stopped():

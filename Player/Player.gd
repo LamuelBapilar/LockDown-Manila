@@ -44,6 +44,7 @@ var isReloading = false
 var fracture = false
 var bleed = false
 var poison = false
+var onfire = false
 
 func _ready():
 	randomize()
@@ -255,3 +256,17 @@ func debuff():
 		pass
 	else:
 		pass
+
+
+func inflict_debuff(debuff: String):
+	match debuff:
+		"onfire":
+			if !onfire:
+				onfire = true
+				var fire_scene = preload("res://Assets/Weapons/Molotov/fire_debuff.tscn")
+				var fire_instance = fire_scene.instantiate()
+				add_child(fire_instance)
+				await get_tree().create_timer(12.0).timeout
+				onfire = false
+		_:
+			pass

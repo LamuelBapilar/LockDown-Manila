@@ -1,0 +1,169 @@
+[gd_scene load_steps=21 format=3 uid="uid://bqvxb8iel4c7l"]
+
+[ext_resource type="Texture2D" uid="uid://dxqbqdrctsdmr" path="res://Assets/Weapons/Molotov/Molotov.png" id="1_kk2cr"]
+[ext_resource type="Script" uid="uid://c3echkq5be1a0" path="res://Assets/Weapons/Molotov/molotov_armed.gd" id="2_kk2cr"]
+[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Explosions pack/explosion-1-a/spritesheet.png" id="3_5ln40"]
+[ext_resource type="Texture2D" uid="uid://pj6gmfbgm27q" path="res://Assets/Textures/fire_particlefx.png" id="3_r3d0l"]
+[ext_resource type="AudioStream" uid="uid://b42e6tf43npob" path="res://Assets/SFX/molotovdetonatesfx.wav" id="5_kk2cr"]
+[ext_resource type="AudioStream" uid="uid://28dfyltjbybv" path="res://Assets/SFX/molotovfireIdleSFX.wav" id="7_5ln40"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0nc0r"]
+bounce = 0.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37ibe"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_arhu6"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3adb"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sphan"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lv58"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7o0od"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5f1hq"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06brv"]
+atlas = ExtResource("3_5ln40")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oy3v3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37ibe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_arhu6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3adb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sphan")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lv58")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7o0od")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5f1hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06brv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37ibe")
+}],
+"loop": false,
+"name": &"default",
+"speed": 60.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_37ibe"]
+offsets = PackedFloat32Array(0.0933333, 0.866667)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dvou4"]
+gradient = SubResource("Gradient_37ibe")
+fill = 1
+fill_from = Vector2(0.512195, 0.49187)
+fill_to = Vector2(0.95935, 0.126016)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxmap"]
+size = Vector2(30, 34)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xtymg"]
+radius = 125.004
+
+[node name="Molotov_Armed" type="Node2D"]
+
+[node name="RigidBody2D" type="RigidBody2D" parent="."]
+collision_layer = 128
+collision_mask = 39
+physics_material_override = SubResource("PhysicsMaterial_0nc0r")
+gravity_scale = 0.0
+contact_monitor = true
+max_contacts_reported = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D"]
+z_index = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("1_kk2cr")
+script = ExtResource("2_kk2cr")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="RigidBody2D/Sprite2D"]
+position = Vector2(30, -17)
+amount = 50
+texture = ExtResource("3_r3d0l")
+lifetime = 0.3
+speed_scale = 0.5
+explosiveness = 0.2
+randomness = 1.0
+emission_shape = 2
+emission_sphere_radius = 0.01
+particle_flag_align_y = true
+spread = 60.0
+gravity = Vector2(0, -980)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+hue_variation_min = 0.04
+hue_variation_max = 1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="RigidBody2D"]
+position = Vector2(-1, 1)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_oy3v3")
+
+[node name="Range" type="PointLight2D" parent="RigidBody2D"]
+position = Vector2(-2, -1)
+scale = Vector2(4, 4)
+color = Color(0.631373, 0.623529, 0.239216, 1)
+texture = SubResource("GradientTexture2D_dvou4")
+
+[node name="FuseTime" type="Timer" parent="RigidBody2D"]
+wait_time = 2.0
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D"]
+position = Vector2(-1, 16)
+shape = SubResource("RectangleShape2D_pxmap")
+
+[node name="BlastRadius" type="Area2D" parent="RigidBody2D"]
+position = Vector2(-1, 1)
+collision_layer = 0
+collision_mask = 22
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D/BlastRadius"]
+shape = SubResource("CircleShape2D_xtymg")
+
+[node name="ExplosionSFX" type="AudioStreamPlayer2D" parent="RigidBody2D"]
+position = Vector2(0.5, -0.5)
+stream = ExtResource("5_kk2cr")
+volume_db = 15.0
+
+[node name="FireIdleSFX" type="AudioStreamPlayer2D" parent="RigidBody2D"]
+stream = ExtResource("7_5ln40")
+volume_db = 12.552
+max_distance = 500.0
+
+[connection signal="body_entered" from="RigidBody2D" to="RigidBody2D/Sprite2D" method="_on_rigid_body_2d_body_entered"]
+[connection signal="timeout" from="RigidBody2D/FuseTime" to="RigidBody2D/Sprite2D" method="_on_fuse_time_timeout"]
+[connection signal="finished" from="RigidBody2D/FireIdleSFX" to="RigidBody2D/Sprite2D" method="_on_fire_idle_sfx_finished"]

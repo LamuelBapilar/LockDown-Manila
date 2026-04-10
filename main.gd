@@ -6,6 +6,7 @@ extends Node2D
 @onready var wavemanager: Node2D = $Waves
 @onready var wavestarter: Timer = $WaveTimer
 @onready var wavemonitor: Timer = $WaveMonitor
+@onready var mobcounter: Area2D = $MobCounter
 @onready var wavebell: AudioStreamPlayer2D = $WaveSFX
 
 # Spawns
@@ -169,11 +170,15 @@ func spawn_enemy(spawn: Node2D):
 	match enemy_name:
 		"duck":
 			new_mob = DuckScene.instantiate()
+			print("Spawned Duck")
 		"cultist":
 			new_mob = PreacherScene.instantiate()
+			print("Spawned Cultist")
 		"ghoul":
 			new_mob = AswangScene.instantiate()
+			print("Spawned Ghoul")
 		_:
+			print("Spawned unknown")
 			return  # unknown enemy, just skip
 	
 	# random offset around spawn point
@@ -278,11 +283,27 @@ func _on_wave_timer_timeout() -> void:
 
 # checks if all enemy is dead and proceed to load the next wave
 func _on_wave_monitor_timeout() -> void:
+	var alivecount = count_alive_enemies()
+	
 	if isGameStarted:
-		if available_enemy.is_empty() and alive_ghouls == 0:
+		if available_enemy.is_empty() and alivecount == 0:
 			loadwave()
 			print("next wave")
 		else:
 			print("wave not done")
 			print("Enemies: ", available_enemy)
-			print("alive enemy: ", alive_ghouls)
+			print("alive enemy: ", alivecount)
+
+
+func count_alive_enemies() -> int:
+	var enemycounter = 0
+	
+	for area in mobcounter.get_overlapping_areas():
+		if area.name == "HurtBox": 
+			var enemy = area.get_parent()
+			print(enemy.name)
+			if enemy.name != "Player":
+				if enemy.name != "Player" and enemy.isAlive:
+					enemycounter += 1
+	
+	return enemycounter

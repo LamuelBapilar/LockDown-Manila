@@ -18,6 +18,9 @@ var bullet_png := preload("res://Assets/Weapons/bullet_display.png")
 var ak_bullet_png := preload("res://Assets/Weapons/AK_bullet_display.png")
 var m4_bullet_png := preload("res://Assets/Weapons/M4_bullet_display.png")
 var shell_png := preload("res://Assets/Weapons/Shell_display.png")
+var grenade_png := preload("res://Assets/Weapons/Grenade/Grenade_Safe_Display.png")
+var molotov_png := preload("res://Assets/Weapons/Molotov/Molotov.png")
+var flash_png := preload("res://Assets/Weapons/Flashbang/Flash_Safe.png")
 
 var current_HP = 100.0
 var current_stamina = 100.0
@@ -121,6 +124,12 @@ func update_bullet_hud_texture(texture):
 			chosen_texture = ak_bullet_png
 		"M4_bullet_png":
 			chosen_texture = m4_bullet_png
+		"Grenade_png":
+			chosen_texture = grenade_png
+		"Molotov_png":
+			chosen_texture = molotov_png
+		"Flash_png":
+			chosen_texture = flash_png
 	
 	if current_bullet_hud_texture != chosen_texture:
 		for i in range(ammocounter.get_child_count()):
