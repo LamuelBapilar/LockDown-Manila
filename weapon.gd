@@ -32,7 +32,7 @@ var Flashbang: PackedScene = preload("res://Assets/Weapons/Flashbang/flashbang.t
 
 # Resource preload types	
 var primary: PackedScene = G17
-var secondary: PackedScene = Grenade
+var secondary: PackedScene = G17
 var throwable: PackedScene = Flashbang
 
 # Instances
