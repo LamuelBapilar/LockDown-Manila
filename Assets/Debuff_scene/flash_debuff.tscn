@@ -1,6 +1,6 @@
 [gd_scene load_steps=20 format=3 uid="uid://bg83a4rsrva4f"]
 
-[ext_resource type="Texture2D" uid="uid://ds66ag4g42uc3" path="res://Assets/Vivid_Motion_23_ Universal_Status_Effects/StunEffect/Spritesheets/StunEffect_Sheet_64x64.png" id="1_ddket"]
+[ext_resource type="Texture2D" uid="uid://ds66ag4g42uc3" path="res://Assets/Imports/Vivid_Motion_23_ Universal_Status_Effects/StunEffect/Spritesheets/StunEffect_Sheet_64x64.png" id="1_ddket"]
 [ext_resource type="Script" uid="uid://lwjnyf5c8pvm" path="res://Assets/Debuff_scene/flash_debuff.gd" id="1_ii4vk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ii4vk"]

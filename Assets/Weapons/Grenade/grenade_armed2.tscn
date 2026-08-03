@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://brt1u4nxtwu66" path="res://Assets/Weapons/Grenade/Grenade_Armed.png" id="1_uihd6"]
 [ext_resource type="Script" uid="uid://dltc7j0v81qgu" path="res://Assets/Weapons/Grenade/grenade_armed2.gd" id="2_srlko"]
-[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Explosions pack/explosion-1-a/spritesheet.png" id="3_ctts3"]
+[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Imports/Explosions pack/explosion-1-a/spritesheet.png" id="3_ctts3"]
 [ext_resource type="AudioStream" uid="uid://c2chwkfjlxfba" path="res://Assets/SFX/M4SFX5.wav" id="4_2yho5"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_37ibe"]

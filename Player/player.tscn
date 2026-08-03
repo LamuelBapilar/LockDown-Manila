@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://un0s10iptkhc" path="res://Player/Player.gd" id="1_op7ga"]
 [ext_resource type="Script" uid="uid://cj5ndc2vxdvs8" path="res://hud.gd" id="2_q13i1"]
-[ext_resource type="Texture2D" uid="uid://c6mss4tw7qwej" path="res://Assets/Bloody Screen Effects/Blood_Blur_1.png" id="3_o28un"]
+[ext_resource type="Texture2D" uid="uid://c6mss4tw7qwej" path="res://Assets/Imports/Bloody Screen Effects/Blood_Blur_1.png" id="3_o28un"]
 [ext_resource type="Shader" uid="uid://bk0pv07djt3rk" path="res://Player/Player.gdshader" id="3_pylmc"]
 [ext_resource type="PackedScene" uid="uid://cubl7h2eeapb3" path="res://Screens/Pause_Menu/pause_menu.tscn" id="4_7emwf"]
 [ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="4_hshwv"]
@@ -430,6 +430,17 @@ offset_bottom = 707.0
 theme_override_fonts/font = ExtResource("4_hshwv")
 theme_override_font_sizes/font_size = 25
 text = "FPS:"
+
+[node name="Enemies" type="Label" parent="HUD/Control"]
+offset_left = 1061.0
+offset_top = 2.0
+offset_right = 1271.0
+offset_bottom = 43.0
+theme_override_fonts/font = ExtResource("4_hshwv")
+theme_override_font_sizes/font_size = 50
+text = "Enemies: 0"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Points" type="Label" parent="HUD/Control"]
 layout_mode = 0

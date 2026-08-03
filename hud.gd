@@ -12,6 +12,8 @@ extends CanvasLayer
 @onready var ammocounter = $Control/Ammo/AmmoCounter
 @onready var effectcounter = $Control/EffectCounter
 
+@onready var mobcounter = $Control/Enemies
+
 var debuffhudscene := preload("res://Icon_Hud/debuff_buff_hud.tscn")
 var bullethhudScene := preload("res://Bullet_Hud/Bullet_Hud.tscn")
 var bullet_png := preload("res://Assets/Weapons/bullet_display.png") 
@@ -165,3 +167,6 @@ func wave_fade_in(wave_num):
 	tween.finished.connect(func():
 		loadingscreen.visible = false
 	)
+
+func countmob(mob_num):
+	mobcounter.text = "Enemies: " + str(mob_num)

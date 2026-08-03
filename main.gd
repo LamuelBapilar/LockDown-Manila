@@ -153,8 +153,6 @@ func pick_random_enemy():
 	return chosen
 
 
-
-
 func spawn_enemy(spawn: Node2D):
 	if alive_ghouls >= alive_ghouls_allowed or not Allowed:
 		return  # max population reached or not allowed
@@ -294,7 +292,7 @@ func _on_wave_monitor_timeout() -> void:
 			print("Enemies: ", available_enemy)
 			print("alive enemy: ", alivecount)
 
-
+# Count Alive Enemies
 func count_alive_enemies() -> int:
 	var enemycounter = 0
 	
@@ -307,3 +305,15 @@ func count_alive_enemies() -> int:
 					enemycounter += 1
 	
 	return enemycounter
+
+
+func _on_mob_checker_timeout() -> void:
+	var alivecount = count_alive_enemies()
+	
+	for player in players:
+		if player.name != "Player":
+			continue
+		
+		var playerhud = player.get_node("HUD")
+		if playerhud.has_method("countmob"):
+			playerhud.countmob(alivecount)

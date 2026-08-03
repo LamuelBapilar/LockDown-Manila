@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://d1n5r55vbtrlf" path="res://Assets/Characters/Duck/Duck_Moving.png" id="4_fjp2v"]
 [ext_resource type="AudioStream" uid="uid://1rtutf876p04" path="res://Assets/SFX/walking.wav" id="5_qlu6t"]
 [ext_resource type="AudioStream" uid="uid://d1giilhag0hs0" path="res://Assets/SFX/crush.wav" id="6_fjp2v"]
-[ext_resource type="Texture2D" uid="uid://c55oivmfffj4d" path="res://Assets/Explosions pack/explosion-1-b/spritesheet.png" id="6_us78t"]
-[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Explosions pack/explosion-1-a/spritesheet.png" id="7_elc6s"]
+[ext_resource type="Texture2D" uid="uid://c55oivmfffj4d" path="res://Assets/Imports/Explosions pack/explosion-1-b/spritesheet.png" id="6_us78t"]
+[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Imports/Explosions pack/explosion-1-a/spritesheet.png" id="7_elc6s"]
 [ext_resource type="AudioStream" uid="uid://bi23k8604cpf2" path="res://Assets/SFX/duck_laugh.wav" id="10_k6fja"]
 [ext_resource type="AudioStream" uid="uid://bfk3l0flyr7n" path="res://Assets/SFX/Duck_pop.wav" id="11_8og3l"]
 

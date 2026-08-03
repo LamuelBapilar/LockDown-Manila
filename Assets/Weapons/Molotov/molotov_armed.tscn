@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dxqbqdrctsdmr" path="res://Assets/Weapons/Molotov/Molotov.png" id="1_kk2cr"]
 [ext_resource type="Script" uid="uid://c3echkq5be1a0" path="res://Assets/Weapons/Molotov/molotov_armed.gd" id="2_kk2cr"]
-[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Explosions pack/explosion-1-a/spritesheet.png" id="3_5ln40"]
+[ext_resource type="Texture2D" uid="uid://dm36pr0fp7676" path="res://Assets/Imports/Explosions pack/explosion-1-a/spritesheet.png" id="3_5ln40"]
 [ext_resource type="Texture2D" uid="uid://pj6gmfbgm27q" path="res://Assets/Textures/fire_particlefx.png" id="3_r3d0l"]
 [ext_resource type="AudioStream" uid="uid://b42e6tf43npob" path="res://Assets/SFX/molotovdetonatesfx.wav" id="5_kk2cr"]
 [ext_resource type="AudioStream" uid="uid://28dfyltjbybv" path="res://Assets/SFX/molotovfireIdleSFX.wav" id="7_5ln40"]
