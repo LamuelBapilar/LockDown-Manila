@@ -4030,7 +4030,7 @@ wait_time = 8.0
 autostart = true
 
 [node name="spawn4" type="Node2D" parent="."]
-position = Vector2(2359, 580)
+position = Vector2(2830, 841)
 
 [node name="Spawn Timer4" type="Timer" parent="spawn4"]
 wait_time = 8.0

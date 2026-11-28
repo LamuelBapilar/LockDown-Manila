@@ -31,9 +31,9 @@ var Molotov: PackedScene = preload("res://Assets/Weapons/Molotov/Molotov.tscn")
 var Flashbang: PackedScene = preload("res://Assets/Weapons/Flashbang/flashbang.tscn")
 
 # Resource preload types	
-var primary: PackedScene = R870
-var secondary: PackedScene = M4A1
-var throwable: PackedScene = Molotov
+var primary: PackedScene = G17
+var secondary: PackedScene = G17
+var throwable: PackedScene = Grenade
 
 # Instances
 var primary_instance: Node2D

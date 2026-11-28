@@ -29,6 +29,7 @@ var current_stamina = 100.0
 var current_bullet_hud_texture = bullet_png
 
 func _ready() -> void:
+	mobcounter.visible = false  # debug for knowing how many zombies in arena 
 	blackscreen.visible = true
 	blackscreen.modulate.a = 2
 	screen_fade_in()

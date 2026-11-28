@@ -23,7 +23,7 @@ var user = null
 @export var explosion_radius: float = 200.0
 @export var throwable_size: float = 0.25
 @export var fireparticlefx_size: float = 2
-@export var capacity: int = clamp(50, 0, 50)
+@export var capacity: int = clamp(3, 0, 3)
 
 var islighted = false
 var canThrow = true
@@ -68,7 +68,7 @@ func controls():
 	if capacity > 0 and canThrow:
 		if Input.is_action_just_pressed("ui_fire") and !islighted:
 			light_molotov()
-		if Input.is_action_just_released("ui_fire"):
+		if Input.is_action_just_released("ui_fire") and islighted:
 			throw()
 
 
@@ -80,6 +80,7 @@ func quickthrow():
 		return
 	
 	if capacity > 0 and canThrow:
+		islighted = false
 		capacity -= 1
 		canThrow = false
 		# grenade
@@ -97,6 +98,7 @@ func quickthrow():
 
 
 func throw():
+	islighted = false
 	var molotov_instance = molotov_armed.instantiate()
 	var molotov_script = molotov_instance.get_node("RigidBody2D/Sprite2D")
 	

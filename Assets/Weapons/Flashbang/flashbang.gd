@@ -29,7 +29,7 @@ var user = null
 @export var explosion_radius: float = 200.0
 @export var throwable_size: float = 0.2
 @export var damage: int = 0
-@export var capacity: int = clamp(50, 0, 50)
+@export var capacity: int = clamp(3, 0, 3)
 @export var fragments = 12
 @export var degree_increment = 30
 @export var range: float = 125  
@@ -76,7 +76,7 @@ func controls():
 			pull_pin()
 		if Input.is_action_pressed("ui_cycle") and is_pin_out:
 			release_safety_lever()
-		if Input.is_action_just_released("ui_fire"):
+		if Input.is_action_just_released("ui_fire") and is_pin_out:
 			throw()
 
 
@@ -88,6 +88,11 @@ func quickthrow():
 		return
 	
 	if capacity > 0 and canThrow:
+		is_pin_out = false
+		is_lever_out = false
+		canMonitorFuse = false
+		fusetime.stop()
+		
 		capacity -= 1
 		canThrow = false
 		# safety lever
@@ -109,6 +114,8 @@ func quickthrow():
 
 
 func throw():
+	is_pin_out = false
+	
 	var lever_instance = safetylever.instantiate()
 	var flashbang_instance = flashbang_armed.instantiate()
 	var flashbang_script = flashbang_instance.get_node("RigidBody2D/Sprite2D")
@@ -131,6 +138,8 @@ func throw():
 		fusetime.stop()
 		
 	
+	is_lever_out = false
+	canMonitorFuse = false
 	throwsfx.play()
 	canThrow = false
 	flashbang.visible = false
@@ -192,7 +201,12 @@ func attack_target():
 	await explosion.animation_finished 
 	blastrange.energy = 0
 	await explosionsfx.finished
-	queue_free()
+	capacity -= 1
+	canThrow = false
+	is_lever_out = false
+	is_pin_out = false
+	canMonitorFuse = false
+	cooldown.start()
 
 
 func _on_fuse_time_timeout() -> void:
