@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://b4ugolr6kfng0"]
+
+[ext_resource type="Script" uid="uid://bgmav7rvetyas" path="res://projectiles/shell/shells.gd" id="1_hvr8r"]
+[ext_resource type="Texture2D" path="res://projectiles/shell/assets/Shells.png" id="2_hvr8r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvr8r"]
+size = Vector2(5, 1)
+
+[node name="Shells" type="RigidBody2D"]
+collision_layer = 16
+collision_mask = 55
+gravity_scale = 0.0
+script = ExtResource("1_hvr8r")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_hvr8r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -0.5)
+shape = SubResource("RectangleShape2D_hvr8r")

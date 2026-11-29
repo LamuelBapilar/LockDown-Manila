@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://daaqu40gxkojk"]
+
+[ext_resource type="Texture2D" uid="uid://wlf4k5pkbcb1" path="res://entities/player/hud/bullet_hud/assets/bullet_display.png" id="1_o8tu8"]
+
+[node name="bullethud" type="TextureRect"]
+offset_right = 4.0
+offset_bottom = 4.0
+size_flags_horizontal = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-4.76837e-07, 0)
+scale = Vector2(0.25, 0.24)
+texture = ExtResource("1_o8tu8")

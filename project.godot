@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Survive_The_Night"
+config/name="LockDown Manila"
 run/main_scene="uid://bsc0yvu8ycnwe"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://dekjxkdno5we2"

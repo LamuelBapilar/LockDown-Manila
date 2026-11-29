@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://hl2ljnkgr46b"]
+
+[ext_resource type="PackedScene" uid="uid://d3t63m1woco41" path="res://entities/player/player.tscn" id="1_n16uc"]
+[ext_resource type="Script" uid="uid://5w23ur4l5jht" path="res://dev/debug_world.gd" id="1_nj5k2"]
+[ext_resource type="Script" uid="uid://cj52d48lp8yrs" path="res://core/pooling/bullet_pool.gd" id="2_nj5k2"]
+[ext_resource type="Script" uid="uid://ok4kcaxfr2bo" path="res://core/pooling/casing_pool.gd" id="3_n6d21"]
+[ext_resource type="PackedScene" uid="uid://dfvyqtjioy0yy" path="res://world/interactables/turret/Turret_Gun.tscn" id="4_2vk18"]
+[ext_resource type="PackedScene" uid="uid://dmnqunheybvvm" path="res://world/interactables/weapon_shop/r870/r_870_spawn.tscn" id="5_ghfcm"]
+[ext_resource type="PackedScene" uid="uid://bnmpipr57ujfp" path="res://world/interactables/weapon_shop/python/python_spawn.tscn" id="6_v5xfh"]
+[ext_resource type="PackedScene" uid="uid://n41rcv6a1cia" path="res://world/interactables/weapon_shop/mp5/mp_5_spawn.tscn" id="7_ucetj"]
+[ext_resource type="PackedScene" uid="uid://g4eyhwytjx8d" path="res://world/interactables/weapon_shop/ak47/ak_47_spawn.tscn" id="8_psky3"]
+[ext_resource type="PackedScene" uid="uid://b0damqbj6ubul" path="res://world/interactables/weapon_shop/m4a1/m_4a_1_spawn.tscn" id="9_6ce71"]
+
+[node name="DebugWorld" type="Node2D"]
+script = ExtResource("1_nj5k2")
+
+[node name="spawn3" type="Node2D" parent="."]
+position = Vector2(1073, 405)
+
+[node name="Spawn Timer" type="Timer" parent="spawn3"]
+wait_time = 2.0
+autostart = true
+
+[node name="spawn2" type="Node2D" parent="."]
+position = Vector2(1115, 447)
+
+[node name="Spawn Timer" type="Timer" parent="spawn2"]
+wait_time = 2.0
+autostart = true
+
+[node name="spawn1" type="Node2D" parent="."]
+position = Vector2(1115, 371)
+
+[node name="Spawn Timer" type="Timer" parent="spawn1"]
+wait_time = 2.0
+autostart = true
+
+[node name="BulletPool" type="Node2D" parent="."]
+position = Vector2(-72, -688)
+script = ExtResource("2_nj5k2")
+
+[node name="CasingPool" type="Node2D" parent="."]
+position = Vector2(8, -680)
+script = ExtResource("3_n6d21")
+
+[node name="Turret Gun" parent="." instance=ExtResource("4_2vk18")]
+position = Vector2(703, 380)
+
+[node name="R870Spawn" parent="." instance=ExtResource("5_ghfcm")]
+position = Vector2(122, 153)
+
+[node name="python_spawn" parent="." instance=ExtResource("6_v5xfh")]
+position = Vector2(118, 319)
+
+[node name="mp5_spawn" parent="." instance=ExtResource("7_ucetj")]
+position = Vector2(112, 543)
+
+[node name="ak47_spawn" parent="." instance=ExtResource("8_psky3")]
+position = Vector2(302, -44.9999)
+
+[node name="m4a1_spawn" parent="." instance=ExtResource("9_6ce71")]
+position = Vector2(482, -49)
+
+[node name="Player" parent="." instance=ExtResource("1_n16uc")]
+position = Vector2(467, 365)
+
+[connection signal="timeout" from="spawn3/Spawn Timer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="spawn2/Spawn Timer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="spawn1/Spawn Timer" to="." method="_on_spawn_timer_timeout"]

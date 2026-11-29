@@ -1,0 +1,177 @@
+[gd_scene load_steps=19 format=3 uid="uid://bsc0yvu8ycnwe"]
+
+[ext_resource type="Script" uid="uid://tuvvsdlx7w3a" path="res://ui/screens/main_menu/main_menu.gd" id="1_cht6t"]
+[ext_resource type="Texture2D" uid="uid://c0l7c3r41x5ev" path="res://Assets/Miscellaneous/background1.png" id="1_ppaha"]
+[ext_resource type="Script" uid="uid://b3jhsl6u3rohu" path="res://ui/screens/main_menu/texture_rect.gd" id="3_27ib2"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="4_tlgl5"]
+[ext_resource type="AudioStream" uid="uid://c61cfxplqv6fj" path="res://Assets/Music/universfield-horror-background-atmosphere-06-199279.mp3" id="5_q8ic8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5nl3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8s2g"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dn1u6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xfjra"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8ic8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i2qim"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tlgl5"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whe30"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j4eyb"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3b1p7"]
+bg_color = Color(0.396078, 0.396078, 0.396078, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62g5s"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_or7ms"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6isdl"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="Main Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cht6t")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+z_index = -2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -62.0
+offset_top = -65.0
+offset_right = 73.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ppaha")
+script = ExtResource("3_27ib2")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -203.5
+offset_right = 190.0
+offset_bottom = 53.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k5nl3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Title" type="Label" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_tlgl5")
+theme_override_font_sizes/font_size = 150
+text = "LockDown Manila"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="New Game" type="Button" parent="PanelContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.351563, 0.351563, 0.351563, 1)
+theme_override_fonts/font = ExtResource("4_tlgl5")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxFlat_h8s2g")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_dn1u6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xfjra")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_q8ic8")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_i2qim")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_tlgl5")
+theme_override_styles/hover = SubResource("StyleBoxFlat_whe30")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_j4eyb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3b1p7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_62g5s")
+disabled = true
+text = "New Game
+"
+
+[node name="Survival" type="Button" parent="PanelContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_tlgl5")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_or7ms")
+text = "Survival
+"
+
+[node name="Quit" type="Button" parent="PanelContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_tlgl5")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_6isdl")
+text = "Quit
+"
+
+[node name="ThemeSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
+position = Vector2(-455, -160)
+stream = ExtResource("5_q8ic8")
+volume_db = 2.0
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 2
+offset_left = 744.0
+offset_top = 667.0
+offset_right = 1588.0
+offset_bottom = 708.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_tlgl5")
+theme_override_font_sizes/font_size = 50
+text = "Ver. 0.5.20"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BGTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/VBoxContainer2/New Game" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/VBoxContainer2/Survival" to="." method="_on_survival_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/VBoxContainer2/Quit" to="." method="_on_quit_pressed"]
+[connection signal="finished" from="PanelContainer/ThemeSFX" to="." method="_on_theme_sfx_finished"]

@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmpc417mx0bah"]
+
+[ext_resource type="Script" uid="uid://dwyxrjjv6upvo" path="res://weapons/throwables/molotov/molotov_fragments.gd" id="1_eigbs"]
+[ext_resource type="Texture2D" path="res://weapons/throwables/molotov/assets/effects/fire_particlefx.png" id="1_t2ux8"]
+[ext_resource type="AudioStream" path="res://weapons/throwables/molotov/assets/sfx/molotovfireIdleSFX.wav" id="3_nuvjq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eigbs"]
+radius = 15.0333
+
+[node name="fire_fragments" type="Node2D"]
+script = ExtResource("1_eigbs")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 38
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_eigbs")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+amount = 25
+texture = ExtResource("1_t2ux8")
+lifetime = 0.1
+speed_scale = 0.5
+explosiveness = 0.2
+randomness = 1.0
+emission_shape = 1
+emission_sphere_radius = 9.49
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, -980)
+initial_velocity_min = 50.0
+initial_velocity_max = 150.0
+hue_variation_min = 0.04
+hue_variation_max = 1.0
+
+[node name="BurnTimer" type="Timer" parent="."]
+wait_time = 0.5
+autostart = true
+
+[node name="Duration" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="FireIdleSFX" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_nuvjq")
+volume_db = 12.552
+max_distance = 200.0
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="area_exited" from="Hitbox" to="." method="_on_hitbox_area_exited"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="timeout" from="BurnTimer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Duration" to="." method="_on_duration_timeout"]
+[connection signal="finished" from="FireIdleSFX" to="." method="_on_fire_idle_sfx_finished"]

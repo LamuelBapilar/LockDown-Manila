@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnmpipr57ujfp"]
+
+[ext_resource type="Texture2D" uid="uid://bxhrl1am2r32m" path="res://weapons/guns/python/Revolver_Python_Outline.png" id="1_8gahn"]
+[ext_resource type="Script" uid="uid://cg62o6kybl3n6" path="res://world/interactables/weapon_shop/python/python_spawn.gd" id="2_4ac86"]
+[ext_resource type="FontFile" uid="uid://d228nuws16aaj" path="res://Assets/Font/monogram.ttf" id="3_4ac86"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tc4o8"]
+radius = 729.831
+
+[node name="python_spawn" type="Sprite2D"]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_8gahn")
+script = ExtResource("2_4ac86")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+z_index = 10
+position = Vector2(-14.2857, 728.571)
+shape = SubResource("CircleShape2D_tc4o8")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -671.429
+offset_top = -371.429
+offset_right = 674.571
+offset_bottom = 41.5714
+theme_override_fonts/font = ExtResource("3_4ac86")
+theme_override_font_sizes/font_size = 160
+text = "[E] 500 Buy Python
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
