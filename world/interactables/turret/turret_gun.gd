@@ -77,6 +77,9 @@ func _process(_delta: float) -> void:
 
 func gunfire() -> void:
 	
+	if isActive and isloaded:
+			label.text = str(bullets)
+	
 	if target != null and can_fire and isloaded and clearshot:
 		# call for a Bullet node
 		var bullet_instance = Bullet_Pool.get_bullet()
@@ -113,8 +116,8 @@ func gunfire() -> void:
 
 
 func aim():
-	if target != null and is_instance_valid(target) and isloaded:
-		var target_dir = (target.global_position - global_position).angle()
+	if target != null and is_instance_valid(target) and isloaded and not target.isDead:
+		var target_dir = (target.global_position - global_position).angle() 
 		
 		var prev_rotation = rotation
 		rotation = lerp_angle(rotation, target_dir, turret_rotation_speed * get_process_delta_time())
@@ -125,11 +128,18 @@ func aim():
 			if not rotationsfx.playing:
 				rotationsfx.play()
 		else:
-			rotationsfx.stop()
+			if rotationsfx.playing:
+				rotationsfx.stop()
 		
 		if target.isDead == true:
 			target = null
-
+			if rotationsfx.playing:
+				rotationsfx.stop()
+	
+	else: 
+		target = null
+		if rotationsfx.playing:
+			rotationsfx.stop()
 
 func has_clear_shot():
 	
@@ -178,6 +188,7 @@ func buy ():
 				if buyer.current_points >= price:
 					buyer.handle_points(price, "decrease")
 					bullets = 300
+					label.text = str(bullets)
 					isloaded = true
 					last_buyer = buyer
 				else:
