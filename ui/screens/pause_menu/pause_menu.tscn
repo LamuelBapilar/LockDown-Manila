@@ -99,17 +99,14 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_c686e")
 text = "Quit
 "
 
-[node name="GameoverSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
-position = Vector2(-450, -156.5)
+[node name="GameoverSFX" type="AudioStreamPlayer" parent="PanelContainer"]
 stream = ExtResource("4_c686e")
 volume_db = 7.172
 
-[node name="PaperSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
-position = Vector2(186, 165.5)
+[node name="PaperSFX" type="AudioStreamPlayer" parent="PanelContainer"]
 stream = ExtResource("4_xwmi3")
 
-[node name="WritingSFX" type="AudioStreamPlayer2D" parent="PanelContainer"]
-position = Vector2(186, 165.5)
+[node name="WritingSFX" type="AudioStreamPlayer" parent="PanelContainer"]
 stream = ExtResource("5_c686e")
 
 [node name="Label" type="Label" parent="."]

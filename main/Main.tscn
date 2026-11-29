@@ -3995,9 +3995,8 @@ shape = SubResource("RectangleShape2D_3ccbu")
 [node name="Waves" type="Node2D" parent="."]
 script = ExtResource("2_o7g6l")
 
-[node name="WaveSFX" type="AudioStreamPlayer2D" parent="."]
+[node name="WaveSFX" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_vi5kq")
-max_distance = 1e+06
 
 [node name="WaveTimer" type="Timer" parent="."]
 wait_time = 5.0

@@ -33,12 +33,11 @@ func _process(_delta: float) -> void:
 	gameover()
 
 func gameover():
-	if !player.isAlive:
+	if !player.isAlive and !isGameover:
+		isGameover = true
 		headerlabel.text = "You Are Dead"
 		resumebutton.visible = false
-		if !isGameover:
-			gameoversfx.play()
-			isGameover = true
+		gameoversfx.play()
 		open_menu()
 
 func escape_button():
@@ -70,9 +69,10 @@ func _on_restart_pressed() -> void:
 func _on_quit_pressed() -> void:
 	writingsfx.play()
 	blackscreen.visible = true
-	var tween = create_tween()
+	var tween = create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(blackscreen, "modulate:a", 1.0, 1) # fade to black 0.5 sec
 	tween.finished.connect(func():
+		get_tree().paused = false
 		get_tree().change_scene_to_file("res://ui/screens/main_menu/main_menu.tscn")
 	)
 

@@ -21,6 +21,7 @@ var fade_speed = 0.3
 var fading_out = false   # START FADE IN
 
 func _ready():
+	get_tree().paused = false
 	fading_out = false
 	fade.z_index = -1
 	bg.texture = backgrounds[index]

@@ -7,7 +7,7 @@ extends Node2D
 @onready var wavestarter: Timer = $WaveTimer
 @onready var wavemonitor: Timer = $WaveMonitor
 @onready var mobcounter: Area2D = $MobCounter
-@onready var wavebell: AudioStreamPlayer2D = $WaveSFX
+@onready var wavebell: AudioStreamPlayer = $WaveSFX
 
 # Spawns
 @onready var spawn1: Node2D = $spawn1
